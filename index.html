@@ -4558,11 +4558,59 @@ async function updateYourAgents() {
     const balNum = Number(bal) / 1e18; // R30 balance (tokens can be traded, so it is not the agent count)
     setBoxValue(elR30, balNum);
 
-    // Agents really registered to this wallet: one multicall over the minted cells
-    const cells = [];
+    // Fast path for everybody: agents cannot be transferred, so a wallet's agents are exactly its AgentMinted events (the minter is an indexed topic):
+    // a few filtered log queries instead of one contract read per minted cell.
+    try {
+      const head = parseInt(await rpcCall('eth_blockNumber', []), 16);
+      const topicA = window.ethers.id('AgentMinted(address,uint8,uint16,uint256)');
+      const topicB = window.ethers.id('OwnerBatchMinted(address,uint256,uint256,uint256)');
+      const topicW = '0x' + '0'.repeat(24) + wallet.slice(2).toLowerCase();
+      const ranges = []; for (let a = TOKEN_DEPLOY_BLOCK; a <= head; a += 5000) ranges.push([a, Math.min(a + 4999, head)]);
+      const got = [];
+      for (let i = 0; i < ranges.length; i += 3) {
+        const part = await Promise.all(ranges.slice(i, i + 3).map(([a, b]) => rpcCall('eth_getLogs', [{ address: CONTRACT_ADDRESS, fromBlock: '0x' + a.toString(16), toBlock: '0x' + b.toString(16), topics: [[topicA, topicB], topicW] }])));
+        part.forEach(x => { if (!Array.isArray(x)) throw new Error('bad logs'); got.push(...x); });
+      }
+      const seen = new Set(), mineFast = [];
+      const center = Math.floor(COLS / 2);
+      got.forEach(l => {
+        const d = (l.data || '0x').slice(2);
+        if (l.topics[0].toLowerCase() === topicB.toLowerCase()) {          // ownerMintAll batch: same rule for every wallet, it simply has a batch event
+          const from = parseInt(d.slice(0, 64), 16), cnt = parseInt(d.slice(128, 192), 16);
+          for (let r = 0; r < ROWS; r++) for (let c = center - r; c <= center + r; c++) {
+            const ix = coordsToIndex(r, c), k = r * 1000 + c;
+            if (ix >= from && ix < from + cnt && !seen.has(k)) { seen.add(k); mineFast.push({r, c, alive: grid[r][c] === 1}); }
+          }
+          return;
+        }
+        const r = parseInt(d.slice(0, 64), 16), c = parseInt(d.slice(64, 128), 16), k = r * 1000 + c;
+        if (r < ROWS && c < COLS && !seen.has(k)) { seen.add(k); mineFast.push({r, c, alive: grid[r][c] === 1}); }
+      });
+      myAgents = mineFast;
+      setBoxValue(el, myAgents.length);
+      renderMyAgents();
+      _yaBusy = false;
+      if (_yaAgain) { _yaAgain = false; updateYourAgents(); }
+      return;
+    } catch (e) { /* logs not available on the RPC in use: fall back to the contract reads below */ }
+
+    // Agents really registered to this wallet. The 3,000 founder cells belong to the allocation holder (known, no need to ask the chain 3,000 times):
+    // only the public cells go through the multicall, so the number appears fast.
+    if (!ownerAddr) {
+      try {
+        const rc0 = new window.ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, getReadProvider());
+        let a = await rc0.allocationHolder();
+        if (!a || /^0x0+$/.test(a)) a = await rc0.owner();
+        ownerAddr = String(a).toLowerCase();
+      } catch (e) {}
+    }
+    const meL = wallet.toLowerCase();
+    const cells = [], founder = [];
     for (let r = 0; r < ROWS; r++) {
       const center = Math.floor(COLS / 2);
-      for (let c = center - r; c <= center + r; c++) if (minted[r][c]) cells.push({r, c});
+      for (let c = center - r; c <= center + r; c++) if (minted[r][c]) {
+        if (ownerAddr && coordsToIndex(r, c) < OWNER_AGENTS_COUNT) founder.push({r, c}); else cells.push({r, c});
+      }
     }
     const owners = await multicallRead('agentOwnerOf', cells.map(x => [x.r, x.c]));
     // a chunk that failed on a public RPC leaves null answers: ask again for those cells only
@@ -4573,14 +4621,17 @@ async function updateYourAgents() {
       const again = await multicallRead('agentOwnerOf', miss.map(i => [cells[i].r, cells[i].c]));
       miss.forEach((i, k) => { owners[i] = again[k]; });
     }
+    const mine = [];
+    if (ownerAddr && meL === ownerAddr) founder.forEach(x => mine.push({r: x.r, c: x.c, alive: grid[x.r][x.c] === 1}));
+    cells.forEach((x, i) => {
+      if (owners[i] && owners[i].toLowerCase() === meL) mine.push({r: x.r, c: x.c, alive: grid[x.r][x.c] === 1});
+    });
     if (owners.some(o => !o)) {
-      // still incomplete: keep the number already shown (never show a partial count) and try again soon
+      // still incomplete: show what is known (never lower than what is already shown) and try again soon
+      const shown = Number(el.dataset.full ? el.dataset.full.replace(/,/g, '') : 0) || 0;
+      if (mine.length >= shown) { myAgents = mine; setBoxValue(el, mine.length); renderMyAgents(); }
       clearTimeout(_yaRetry); _yaRetry = setTimeout(() => { try { updateYourAgents(); } catch (e) {} }, 8000);
     } else {
-      const mine = [];
-      cells.forEach((x, i) => {
-        if (owners[i].toLowerCase() === wallet.toLowerCase()) mine.push({r: x.r, c: x.c, alive: grid[x.r][x.c] === 1});
-      });
       myAgents = mine;
       setBoxValue(el, myAgents.length);
       renderMyAgents();
