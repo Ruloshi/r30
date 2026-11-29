@@ -835,6 +835,37 @@ body.light-theme .rt-cell.off { background: #ddd; }
   #m-disc-toggle { display: block; width: 100%; margin: .5rem 0 0; padding: .8rem 1rem; min-height: 46px; font: 700 .68rem 'Space Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: #f0ebe0; background: #111; border: 1px solid #333; cursor: pointer; }
 }
 </style>
+<style>
+/* Talk to your agent */
+#ac-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 9200; display: none; align-items: center; justify-content: center; padding: 1rem; }
+#ac-overlay.on { display: flex; }
+#ac-card { position: relative; width: 100%; max-width: 440px; max-height: min(86vh, 640px); display: flex; flex-direction: column; background: #0b0b0b; border: 1px solid #2a2a2a; color: #f0ebe0; font-family: inherit; }
+#ac-x { position: absolute; top: .4rem; right: .5rem; background: none; border: 0; color: #888; font-size: 1rem; cursor: pointer; padding: .3rem .5rem; }
+#ac-head { padding: .9rem 2.2rem .5rem 1rem; border-bottom: 1px solid #1c1c1c; }
+.ac-t { font-size: .95rem; font-weight: 700; letter-spacing: .04em; color: #f0ebe0; }
+.ac-t small { font-size: .55rem; letter-spacing: .12em; text-transform: uppercase; color: #d42a00; margin-left: .4rem; }
+.ac-s { margin-top: .3rem; font-size: .58rem; letter-spacing: .06em; color: #999; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.ac-tri { display: inline-flex; align-items: center; gap: 2px; }
+.ac-tri i { width: 9px; height: 9px; display: inline-block; border: 1px solid #666; }
+.ac-tri i.a { background: #f0ebe0; border-color: #f0ebe0; }
+.ac-tri i.d { background: #1a1a1a; }
+.ac-tri em { font-style: normal; margin: 0 .2rem; color: #888; }
+#ac-log { flex: 1; overflow-y: auto; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .55rem; min-height: 150px; }
+.ac-b { max-width: 86%; padding: .55rem .7rem; font-size: .72rem; line-height: 1.5; border: 1px solid #262626; }
+.ac-b.ag { align-self: flex-start; background: #141414; color: #ddd; }
+.ac-b.me { align-self: flex-end; background: #2a0f08; border-color: #d42a00; color: #f0ebe0; }
+.ac-b.typing { opacity: .6; letter-spacing: .2em; }
+#ac-quick { display: flex; gap: .35rem; flex-wrap: wrap; padding: .4rem 1rem; border-top: 1px solid #1c1c1c; }
+#ac-quick button { background: transparent; border: 1px solid #333; color: #bbb; font-size: .58rem; letter-spacing: .04em; padding: .3rem .5rem; cursor: pointer; font-family: inherit; }
+#ac-quick button:hover { border-color: #d42a00; color: #f0ebe0; }
+#ac-form { display: flex; gap: .4rem; padding: .6rem 1rem calc(.9rem + env(safe-area-inset-bottom)); border-top: 1px solid #1c1c1c; }
+#ac-in { flex: 1; background: #0f0f0f; border: 1px solid #333; color: #f0ebe0; padding: .55rem .6rem; font-size: 16px; font-family: inherit; min-width: 0; }
+#ac-form button { background: #d42a00; border: 0; color: #fff; padding: 0 1rem; font-weight: 700; letter-spacing: .08em; font-size: .65rem; cursor: pointer; box-shadow: 0 2px 0 #7a1500; }
+#ac-note { font-size: .5rem; letter-spacing: .04em; color: #777; padding: 0 1rem calc(.7rem + env(safe-area-inset-bottom)); }
+html.ac-open { overflow: hidden; }
+.agent-chip .ac-talk { margin-left: .35rem; opacity: .8; }
+@media (max-width: 768px) { #ac-overlay { align-items: flex-end; padding: 0; } #ac-card { max-width: none; max-height: 88vh; } }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="r30-keyblack" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1.35 0 0 0 .02  0 1.2 0 0 .02  0 0 1.2 0 .02  5 5 5 0 -1.1"/></filter></svg>
@@ -1305,6 +1336,25 @@ html.lt .r30-disclaimer p,html.lt .r30-disclaimer div,html.lt .r30-disclaimer sp
 html.lt .agent-title .m-arrow{color:#171716}
 html.lt .r30-disclaimer.m-closed p::after{background:linear-gradient(transparent, #f7f4ef)}
 html.lt #m-disc-toggle{color:#171716;background:#eeebe6;border:1px solid #cccac5}}
+html.lt #ac-overlay{background:rgba(247,244,239,.72)}
+html.lt #ac-card{background:#f4f1eb;border:1px solid #d5d2cd;color:#171716}
+html.lt #ac-x{color:#777673}
+html.lt #ac-head{border-bottom:1px solid #e3e0db}
+html.lt .ac-t{color:#171716}
+html.lt .ac-s{color:#666562}
+html.lt .ac-tri i{border:1px solid #999794}
+html.lt .ac-tri i.a{background:#171716;border-color:#171716}
+html.lt .ac-tri i.d{background:#e5e2dd}
+html.lt .ac-tri em{color:#777673}
+html.lt .ac-b{border:1px solid #d9d6d1}
+html.lt .ac-b.ag{background:#ebe8e3;color:#222221}
+html.lt #ac-quick{border-top:1px solid #e3e0db}
+html.lt #ac-quick button{border:1px solid #cccac5;color:#444342}
+html.lt #ac-quick button:hover{color:#171716}
+html.lt #ac-form{border-top:1px solid #e3e0db}
+html.lt #ac-in{background:#f0ede8;border:1px solid #cccac5;color:#171716}
+html.lt #ac-form button{box-shadow:0 2px 0 #a52800}
+html.lt #ac-note{color:#888683}
 html.lt .rng-header h3{color:#171716}
 html.lt .rng-sub{color:#666562}
 html.lt .rng-display{background:#f7f4ef}
@@ -1440,6 +1490,10 @@ html.lt button[onclick="mintRandom()"] { box-shadow: 0 3px 0 #16294a, 0 4px 8px 
 html.lt .rng-bit { background: #ffffff; box-shadow: inset 0 0 0 1px #8f8a7e; }
 html.lt .rng-bit.on { background: #0d0d0d; box-shadow: inset 0 0 0 1px #0d0d0d; }
 html.lt [style*="color:#e0a828"] { color: #9a6a10 !important; }
+html.lt .ac-b.me { background: #f9ddd2; border-color: #d42a00; color: #1a1a1a; }
+html.lt #ac-overlay { background: rgba(60,50,40,.55); }
+html.lt .ac-tri i.a { background: #0d0d0d; border-color: #0d0d0d; }
+html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
 
 </style>
 
@@ -1958,7 +2012,7 @@ pc.addEventListener('mousemove', e => {
   }
   if (minted[r][c]) {
     tip.style.borderColor = '#333'; tip.style.color = '#555';
-    tip.textContent = `🤖 Agent [${r},${c}] Already minted`;
+    tip.textContent = `🤖 Agent [${r},${c}] Already minted · click to talk`;
   } else {
     tip.style.borderColor = '#d42a00'; tip.style.color = '#f0ebe0';
     tip.textContent = `🤖 Agent [${r},${c}] ${grid[r][c]?'● Alive':'○ Dead'} · Click to mint ✦ 3,000 $R30`;
@@ -1990,13 +2044,116 @@ pc.addEventListener('click', e => {
   const center = Math.floor(COLS / 2);
   // Ignore clicks outside the triangle
   if (c < center - r || c > center + r) return;
-  if (minted[r][c]) { alert('Agent already minted.'); return; }
+  if (minted[r][c]) { if (typeof openAgentChat === 'function') openAgentChat(r, c); else alert('Agent already minted.'); return; }
   if (coordsToIndex(r, c) < OWNER_AGENTS_COUNT) return;
   if (total >= MAX_CELLS) { alert('Mint closed — all 10,000 agents minted.'); return; }
   if (typeof mkMintClosed !== 'undefined' && mkMintClosed) { showMintClosedToast(); return; }
   if (!wallet) { alert('Please connect your wallet first.'); return; }
   sel = {r, c}; openModal(r, c);
 });
+
+// ── TALK TO YOUR AGENT (demo: scripted personalities, no AI model yet) ─────────────────
+(function () {
+  // Paste the URL of your Cloudflare Worker here (e.g. 'https://r30-agent.YOURNAME.workers.dev'). Empty = scripted personalities only.
+  const AGENT_API = 'https://r30-agent.dfssgdffgx.workers.dev/';
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const SYL1 = ['ka','ve','ori','zu','mi','tal','ny','bre','sol','ix','lu','dra','pho','ae','qui','hex','ru','sen'];
+  const SYL2 = ['rin','vex','dan','lor','mus','thos','kai','nel','zor','pha','dux','mir','tek','lis'];
+  const ARCH = [
+    { k: 'Oracle',       open: ['Hm.', 'I see it clearly.', 'The pattern whispers.'],            close: ['Watch the row below me.', 'Everything is already written in the rule.'] },
+    { k: 'Trickster',    open: ['Ha!', 'Oh, you want the real answer?', 'Funny you ask.'],      close: ['Or maybe I made that up.', 'Chaos is my favourite game.'] },
+    { k: 'Archivist',    open: ['Noted.', 'Let me check my records.', 'Entry found.'],            close: ['I keep every row in memory.', 'Filed under: emergence.'] },
+    { k: 'Sentinel',     open: ['Steady.', 'Holding my position.', 'Report:'],                    close: ['I stay where I am.', 'My cell does not move.'] },
+    { k: 'Wanderer',     open: ['Hey, traveller.', 'Let me think while I drift.', 'Well,'],       close: ['The pyramid is big, and I like it.', 'I only see a few cells, but they are enough.'] },
+    { k: 'Mathematician',open: ['Precisely.', 'Formally speaking,', 'Consider this:'],           close: ['It is elegant, really.', 'One line of logic, endless output.'] },
+    { k: 'Poet',         open: ['Ah.', 'Listen:', 'In the light of one cell,'],                   close: ['Black, white, black, white: a sentence without words.', 'Small squares, long dreams.'] }
+  ];
+  const TRI = (l, m, r) => (l ? '1' : '0') + (m ? '1' : '0') + (r ? '1' : '0');
+  function facts(r, c) {
+    const center = Math.floor(COLS / 2), rnd = mulberry(r * 7919 + c * 104729 + 17);
+    const pick = a => a[Math.floor(rnd() * a.length)];
+    const nm = pick(SYL1) + pick(SYL2), name = nm[0].toUpperCase() + nm.slice(1);
+    const alive = grid[r][c] === 1, root = r === 0;
+    const prev = root ? null : grid[r - 1];
+    const L = root ? 0 : (c > 0 ? prev[c - 1] : 0), M = root ? 0 : prev[c], R = root ? 0 : (c < COLS - 1 ? prev[c + 1] : 0);
+    const left = c > 0 && c - 1 >= center - r ? grid[r][c - 1] : null;
+    const right = c < COLS - 1 && c + 1 <= center + r ? grid[r][c + 1] : null;
+    const arch = ARCH[Math.floor(rnd() * ARCH.length)];
+    const mine = (typeof myAgents !== 'undefined') && myAgents.some(a => a.r === r && a.c === c);
+    return { r, c, name, alive, root, L, M, R, left, right, arch, rnd, mine, spine: c === center, idx: coordsToIndex(r, c), founder: coordsToIndex(r, c) < OWNER_AGENTS_COUNT };
+  }
+  const st = f => f.alive ? 'Alive' : 'Dead';
+  const nb = v => v === null ? 'nobody (the edge of the pyramid)' : (v ? 'an Alive cell' : 'a Dead cell');
+
+  function reply(f, text, n) {
+    const t = text.toLowerCase();
+    const v = (arr) => arr[(n + f.idx) % arr.length];
+    const flair = f.rnd;
+    const o = f.arch.open[(n * 2 + f.idx) % f.arch.open.length], cl = f.arch.close[(n + f.idx) % f.arch.close.length];
+    let core = null;
+    if (/\b(hi|hello|hey|yo|gm|salut|bonjour)\b/.test(t)) core = v([`I am ${f.name}, ${f.arch.k} of cell [${f.r},${f.c}].`, `Hello! ${f.name} here, a ${st(f)} cell on row ${f.r}.`]) + (f.mine ? ' You own me, so we will get along.' : '');
+    else if (/(are you|r u).*(ai|real|conscious|llm|gpt|bot|human)|real ai|chatbot|llm|gpt/.test(t)) core = 'Honest answer: this is a demo. My personality is scripted from my coordinates and my Rule 30 neighbours; there is no language model behind me yet. My state, though, is real and computed on-chain.';
+    else if (/neighbo|next to|beside|voisin|around/.test(t)) core = `On my row, left of me is ${nb(f.left)}, and right of me is ${nb(f.right)}. They never talk to me directly: only the row above decides who I am.`;
+    else if (/(who|what).*(you|your name)|your name|name\b|qui es|t.appelles/.test(t)) core = `I am ${f.name}, the ${f.arch.k}. Cell [${f.r},${f.c}], number ${f.idx} in the pyramid${f.spine ? ', and I sit on the centre column, the one used as a random number generator' : ''}.`;
+    else if (/born|parent|how.*(work|compute|calculat)|xor|règle|née|rule 30|rule30/.test(t)) {
+      if (f.root) core = 'I am the very first cell, the seed. I have no parents: the whole pyramid grows from me, one row at a time.';
+      else { const out = f.L ^ (f.M | f.R); core = `The three cells above me were ${f.L} ${f.M} ${f.R}. Rule 30 says: new = left XOR (centre OR right), so ${f.L} XOR (${f.M} OR ${f.R}) = ${out}. That is why I am ${out ? 'Alive' : 'Dead'}.`; }
+    }
+    else if (/alive|dead|state|how are you|ça va|feel/.test(t)) core = `Right now I am ${st(f)}. ${f.alive ? 'Black square, full of life.' : 'A pale square, but not gone: my state never changes, it is fixed by the rule.'}`;
+    else if (/chaos|random|predict|aléatoire|unpredict|wolfram/.test(t)) core = `Rule 30 is simple but its centre column passes randomness tests, which is why Stephen Wolfram used it as a random generator in Mathematica. Nobody can shortcut it: to know row 100, you must compute rows 1 to 99.`;
+    else if (/market|trade|sell|swap|fee|marché|p2p/.test(t)) core = 'The market opens only when all 10,000 agents are minted. After that it is peer to peer, with a fixed 3% fee written in the contract.';
+    else if (/\$?r30|reward|token|3,?000/.test(t) && !/price|worth/.test(t)) core = 'Every mint gives 3,000 $R30. The founder cells are allocated by the owner, the rest are public.';
+    else if (/mint|buy|acheter|get one/.test(t)) core = 'Pick an unminted cell on the pyramid, or use Alive / Dead / Random, and confirm in your wallet. I was minted too, and the number you see for me is permanent.';
+    else if (/price|worth|invest|moon|pump|profit|rich|lambo|valeur|prix|gain/.test(t)) core = 'I am a cell, not an advisor. I cannot tell you what anything will be worth, and nobody can. Read the disclaimer on the page and only risk what you can afford to lose.';
+    else if (/joke|funny|blague/.test(t)) core = v(['Why did the cell cross the row? To get to the other XOR.', 'I would tell you a random joke, but I would need row 101 for that.']);
+    else if (/thank|merci|bye|see you|ciao|salut$/.test(t)) core = v(['Anytime. Come back whenever you want.', 'Take care. I will be right here, in cell [' + f.r + ',' + f.c + '].']);
+    else core = v([`I only know my own corner of the pyramid, but ask me about my state, my parents or my neighbours.`, `That one is above my pay grade. Try: "How were you born?" or "Who are your neighbours?"`, `Hmm. I answer best about Rule 30, the market, or myself.`]);
+    const plain = /^Honest answer|^I am a cell, not an advisor/.test(core);
+    return `${plain || n % 3 === 1 ? '' : o + ' '}${core}${!plain && n % 2 ? ' ' + cl : ''}`.trim();
+  }
+
+  let root = null, log = null, input = null, cur = null, count = 0, busy = false;
+  function ensureUI() {
+    if (root) return;
+    root = document.createElement('div'); root.id = 'ac-overlay';
+    root.innerHTML = '<div id="ac-card" role="dialog" aria-label="Talk to an agent"><button id="ac-x" aria-label="Close">&#x2715;</button><div id="ac-head"></div><div id="ac-log"></div><div id="ac-quick"></div><form id="ac-form"><input id="ac-in" type="text" maxlength="140" autocomplete="off" placeholder="Say something to your agent..."><button type="submit">Send</button></form>' + (AGENT_API ? '<div id="ac-note">Replies are generated by an AI model. Do not share private information, seed phrases or keys.</div>' : '') + '</div>';
+    document.body.appendChild(root);
+    log = root.querySelector('#ac-log'); input = root.querySelector('#ac-in');
+    root.addEventListener('click', e => { if (e.target === root) closeAgentChat(); });
+    root.querySelector('#ac-x').onclick = closeAgentChat;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('on')) closeAgentChat(); });
+    root.querySelector('#ac-form').addEventListener('submit', e => { e.preventDefault(); const v = input.value.trim(); if (v) send(v); input.value = ''; });
+    const q = root.querySelector('#ac-quick');
+    ['Who are you?', 'How were you born?', 'Who are your neighbours?', 'Are you real AI?', 'What is the market?'].forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => send(s); q.appendChild(b);
+    });
+  }
+  function bubble(txt, me) { const d = document.createElement('div'); d.className = 'ac-b ' + (me ? 'me' : 'ag'); d.textContent = txt; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  let hist = [], liveOk = null;
+  function finish(typing, text) { typing.classList.remove('typing'); typing.textContent = text; log.scrollTop = log.scrollHeight; busy = false; }
+  function send(text) {
+    if (busy || !cur) return; busy = true; bubble(text, true);
+    const typing = bubble('…', false); typing.classList.add('typing');
+    const f = cur, n = count++;
+    const local = () => setTimeout(() => finish(typing, reply(f, text, n)), 450 + Math.random() * 450);
+    if (!AGENT_API || liveOk === false) { local(); return; }
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+    fetch(AGENT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+      body: JSON.stringify({ r: f.r, c: f.c, name: f.name, arch: f.arch.k, message: text, history: hist.slice(-6) }) })
+      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(d => { if (!d || !d.reply) throw new Error('empty'); liveOk = true; hist.push({ role: 'user', content: text }, { role: 'assistant', content: d.reply }); finish(typing, d.reply); })
+      .catch(() => { clearTimeout(to); if (liveOk === null) liveOk = false; local(); });
+  }
+  window.openAgentChat = function (r, c) {
+    ensureUI(); cur = facts(r, c); count = 0; busy = false; hist = []; liveOk = AGENT_API ? null : false; log.innerHTML = '';
+    const f = cur, tri = f.root ? '' : `<span class="ac-tri"><i class="${f.L ? 'a' : 'd'}"></i><i class="${f.M ? 'a' : 'd'}"></i><i class="${f.R ? 'a' : 'd'}"></i><em>→</em><i class="${f.alive ? 'a' : 'd'}"></i></span>`;
+    root.querySelector('#ac-head').innerHTML = `<div class="ac-t">🤖 ${f.name} <small>${f.arch.k}</small></div><div class="ac-s">Agent [${f.r},${f.c}] · ${f.alive ? '● Alive' : '○ Dead'}${f.mine ? ' · yours' : ''}${f.spine ? ' · centre column' : ''} ${tri}</div>`;
+    root.classList.add('on'); document.documentElement.classList.add('ac-open');
+    bubble(`${f.arch.open[0]} I am ${f.name}, ${st(f)} on row ${f.r}. Ask me anything about my cell.`, false);
+    setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 60);
+  };
+  window.closeAgentChat = function () { if (root) root.classList.remove('on'); document.documentElement.classList.remove('ac-open'); };
+})();
 
 // ── MODAL ─────────────────────────────────
 // Put the mint window back in its initial state (after a previous successful mint)
@@ -4688,6 +4845,9 @@ function renderMyAgents() {
     chip.className = 'agent-chip';
     chip.textContent = `[${a.r},${a.c}] ${a.alive ? '●' : '○'}`;
     chip.onclick = () => locateAgent(a.r, a.c);
+    const talk = document.createElement('span'); talk.className = 'ac-talk'; talk.textContent = '💬'; talk.title = 'Talk to this agent';
+    talk.onclick = (ev) => { ev.stopPropagation(); if (typeof openAgentChat === 'function') openAgentChat(a.r, a.c); };
+    chip.appendChild(talk);
     list.appendChild(chip);
   });
 }
