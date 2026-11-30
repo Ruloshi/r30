@@ -887,7 +887,7 @@ html.ac-open { overflow: hidden; }
 /* War room */
 #wr-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 9300; display: none; align-items: center; justify-content: center; padding: 1rem; }
 #wr-overlay.on { display: flex; }
-#wr-card { position: relative; width: 100%; max-width: 520px; max-height: min(90vh, 760px); overflow-y: auto; background: #0b0b0b; border: 1px solid #2a2a2a; color: #f0ebe0; font-family: 'Space Mono', monospace; padding: 1.1rem 1.1rem 1.2rem; }
+#wr-card { position: relative; width: 100%; max-width: 760px; max-height: min(90vh, 760px); overflow-y: auto; background: #0b0b0b; border: 1px solid #2a2a2a; color: #f0ebe0; font-family: 'Space Mono', monospace; padding: 1.1rem 1.1rem 1.2rem; }
 #wr-x { position: absolute; top: .4rem; right: .5rem; background: none; border: 0; color: #888; font-size: 1rem; cursor: pointer; padding: .3rem .5rem; }
 html.wr-open { overflow: hidden; }
 .wr-kicker { font-size: .58rem; letter-spacing: .14em; color: #d42a00; font-weight: 700; padding-right: 2rem; }
@@ -928,15 +928,16 @@ html.wr-open { overflow: hidden; }
 .wr-entry { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: 1rem 0 .4rem; }
 .wr-entry button { background: #d42a00; border: 0; color: #fff; padding: .6rem 1rem; font-weight: 700; letter-spacing: .08em; font-size: .68rem; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 #7a1500; }
 .wr-entry span { font-size: .62rem; color: #999; letter-spacing: .03em; }
-@media (max-width: 768px) { #wr-overlay { align-items: flex-end; padding: 0; } #wr-card { max-width: none; max-height: 90vh; } }
+@media (max-width: 768px) { #wr-overlay { align-items: flex-end; padding: 0; } #wr-card { max-width: none; max-height: 94vh; padding: .7rem .6rem 1rem; } }
 .wr-chaos { display: flex; justify-content: space-between; margin-top: .8rem; padding: .4rem .6rem; border: 1px solid #3a2a10; background: #17120a; font-size: .6rem; letter-spacing: .08em; color: #999; }
 .wr-chaos b { color: #e6c65c; }
 /* Arcade arena (battle) */
 .wr-arena { position: relative; margin: .2rem 0 .3rem; border: 2px solid #3a1a10; background: #000; box-shadow: 0 0 18px rgba(212,42,0,.25); }
 .wr-arena::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 36px rgba(0,0,0,.75); }
-.wr-cv { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; image-rendering: crisp-edges; image-rendering: pixelated; }
+.wr-cv { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 68vh; margin: 0 auto; image-rendering: crisp-edges; image-rendering: pixelated; }
 .wr-atb { display: flex; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 .9rem; }
 .wr-atb button { background: transparent; border: 1px solid #444; color: #bbb; font: 700 .54rem 'Space Mono', monospace; letter-spacing: .06em; padding: .3rem .5rem; cursor: pointer; }
+.wr-hint { margin-left: auto; align-self: center; font: 700 .54rem 'Space Mono', monospace; color: #e6c65c; letter-spacing: .05em; }
 .wr-atb button:hover { border-color: #d42a00; color: #fff; }
 
 .wr-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .2rem 0 .8rem; }
@@ -969,7 +970,7 @@ html.wr-open { overflow: hidden; }
 @keyframes nt-scroll { to { transform: translateX(-50%); } }
 .wr-how { margin: .5rem 0; padding: .55rem .7rem; border: 1px dashed #555; font-size: .62rem; line-height: 1.7; color: #ccc; }
 .wr-how b { color: #e6c65c; letter-spacing: .1em; } .wr-how .hb { color: #f5f2ec; background: #0d0d0d; border: 1px solid #f5f2ec; padding: 0 .3rem; } .wr-how .hd { color: #0d0d0d; background: #f5f2ec; padding: 0 .3rem; }
-.wr-pick { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 8%; display: flex; gap: .5rem; } .wr-pick[hidden] { display: none; }
+.wr-pick { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 6%; display: flex; gap: .5rem; } .wr-pick[hidden] { display: none; }
 .wr-pick button { flex: 1; padding: 1rem .4rem; font: 700 .8rem 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; border: 2px solid #f5f2ec; background: #0d0d0d; color: #f5f2ec; }
 .wr-pick button.d { background: #f5f2ec; border-color: #f5f2ec; color: #0d0d0d; } .wr-pick button:active { transform: translateY(2px); }
 .wr-res { margin: .2rem 0 .6rem; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .05em; text-align: center; } .wr-res.ok { color: #6bff8a; } .wr-res.ko { color: #ff6a3d; }
@@ -2578,7 +2579,7 @@ pc.addEventListener('click', e => {
     if (btnLabel) { const b = $('button', 'wr-retry', btnLabel); b.type = 'button'; b.onclick = fn; body.appendChild(b); }
   }
   // ── ARCADE ARENA: the front line played as an old-school shooter (chiptune, pixel cells, explosions, Game-of-Life-style evolution) ──
-  let AC = null, arenaRaf = 0, snd = true;
+  let AC = null, arenaRaf = 0, snd = true, offKey = null;
   try { snd = localStorage.getItem('r30_war_snd') !== '0'; } catch (e) {}
   function sfxInit() { try { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) { AC = new C(); AC.out = AC.createGain(); AC.out.gain.value = .3; AC.out.connect(AC.destination); } } if (AC && AC.state !== 'running') AC.resume().catch(() => {}); } catch (e) {} }
   const live = () => !!(AC && AC.state === 'running' && snd);
@@ -2607,17 +2608,17 @@ pc.addEventListener('click', e => {
     for (let i = 1; i <= n; i++) { const p = rows[i - 1], q = new Uint8Array(w); for (let k = 0; k < w; k++) q[k] = (k ? p[k - 1] : 0) ^ (p[k] | (k < w - 1 ? p[k + 1] : 0)); rows.push(q); }
     return { rows, off };
   }
-  function arenaStop() { cancelAnimationFrame(arenaRaf); arenaRaf = 0; }
+  function arenaStop() { cancelAnimationFrame(arenaRaf); arenaRaf = 0; if (offKey) { offKey(); offKey = null; } }
   function arena(body, f) {
     arenaStop();
     const W = 256, H = 192, CS = 8, FY = 28, SL = 20, r = f.row, E = r + 1, MX = Math.min(99, E + 40), N = 2 * MX + 3;
     const R = r30rows(MX), rows = R.rows, off = R.off;
     const wrap = $('div', 'wr-arena'), cv = $('canvas', 'wr-cv'), tb = $('div', 'wr-atb');
     cv.width = W; cv.height = H; wrap.appendChild(cv); body.appendChild(wrap);
-    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '■ BACK ALIVE'), pd = $('button', 'd', '□ BACK DEAD');
+    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '■ ALIVE'), pd = $('button', 'd', '□ DEAD');
     [pa, pd].forEach(b => { b.type = 'button'; pb.appendChild(b); }); wrap.appendChild(pb); body.appendChild(tb); body.appendChild(rs);
     const bs = $('button'), br = $('button', null, '↻ REPLAY'), bk = $('button', null, '⏭ SKIP');
-    [bs, br, bk].forEach(b => { b.type = 'button'; tb.appendChild(b); });
+    [bs, br, bk].forEach(b => { b.type = 'button'; tb.appendChild(b); }); const hint = $('div', 'wr-hint', 'SPACE or tap on the beat = boost your side'); tb.appendChild(hint);
     const x = cv.getContext('2d'), still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     const dur = Math.min(9, Math.max(4.5, (2 * E + 1) / 20)), stepMs = 60000 / ((100 + chaosOf(f) * 1.2) * 2), BASS = [55, 55, 82, 55, 73, 55, 82, 98]; const BEAT = stepMs * 4;
     let ph, t, bot, ga, gd, pt, shake, flash, camX, acc, si, lastK, tkA, sB, sD, rd, go, age, kd, sweepK, last = 0, pk = null, bo = 0, cmb = 0, bc = 0, tsms = 0, cl = 0, mb = 0, fbT = 0, fbTxt = '', fbCol = '#fff', lbi = -1;
@@ -2693,7 +2694,14 @@ pc.addEventListener('click', e => {
       const tot = sa + sd, bw = W - 16, wa = Math.round(bw * (tot ? sa / tot : .5));
       x.fillStyle = '#f5f2ec'; x.fillRect(8, 14, bw, 8); x.fillStyle = '#0d0d0d'; x.fillRect(8, 14, wa, 8); x.strokeStyle = '#0d0d0d'; x.lineWidth = 1; x.strokeRect(7.5, 13.5, bw + 1, 9);
       if (ph === 'sweep' && pk) { const q = (tsms % BEAT) / BEAT, rr = 6 + 20 * (1 - q); x.fillStyle = 'rgba(0,0,0,.82)'; x.fillRect(2, H - 48, 132, 46); x.lineWidth = 1; x.strokeStyle = '#777'; x.beginPath(); x.arc(28, H - 25, 6, 0, 7); x.stroke(); x.strokeStyle = '#ff6a3d'; x.lineWidth = 2; x.beginPath(); x.arc(28, H - 25, rr, 0, 7); x.stroke(); x.lineWidth = 1; x.textAlign = 'left'; x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('TAP ON THE BEAT!', 52, H - 33); x.fillStyle = '#fff'; x.fillText('BOOST +' + bo, 52, H - 21); if (fbT > 0) { x.fillStyle = fbCol; x.fillText(fbTxt, 52, H - 9); } }
-      if (ph === 'pick') { x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(0, H / 2 - 28, W, 58); big('PICK YOUR SIDE', '#f0ebe0', 17, H / 2 - 4); x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('THEN TAP ON THE BEAT TO BOOST IT', W / 2, H / 2 + 18); }
+      if (ph === 'pick') {
+        x.fillStyle = 'rgba(0,0,0,.84)'; x.fillRect(0, 28, W, H - 28);
+        big('CHOOSE YOUR SIDE', '#f0ebe0', 15, 52); x.textAlign = 'center'; x.font = "700 8px 'Space Mono', monospace";
+        x.fillStyle = '#e6c65c'; x.fillText('Watch the red scanner cross the row', W / 2, 70);
+        x.fillStyle = '#fff'; x.fillText('■ cell born  =  +1 point ALIVE', W / 2, 88); x.fillText('□ cell dies  =  +1 point DEAD', W / 2, 101);
+        x.fillStyle = '#6bff8a'; x.fillText('Press SPACE / tap on the beat to boost your side', W / 2, 120);
+        x.fillStyle = '#aaa'; x.fillText('Most points wins · use ← → or click to pick', W / 2, 133);
+      }
       if (ph === 'intro') { if (t < .9) big('READY?', '#f0ebe0', 20, H / 2 + 14); else big('FIGHT!', '#ff4a1a', 26, H / 2 + 14); }
       if (ph === 'end') {
         const cx = chaosOf(f); x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, H / 2 - 22, W, 52);
@@ -2709,8 +2717,8 @@ pc.addEventListener('click', e => {
       cl = n; cmb++; bc = Math.max(bc, cmb); const g = d < .12 ? 3 + Math.min(cmb, 4) : 1 + (cmb > 2 ? 1 : 0); bo += g;
       fbTxt = (d < .12 ? 'PERFECT +' : 'GOOD +') + g + ' x' + cmb; fbCol = d < .12 ? '#6bff8a' : '#e6c65c'; fbT = .6; spawn(Math.round(sweepK), pk === 'Dead' ? 1 : 0, 8); tone(d < .12 ? 1046 : 784, .08, 'square', .14);
     }
-    const onKey = e => { if (!cv.isConnected) { document.removeEventListener('keydown', onKey); return; } if (e.code === 'Space') { e.preventDefault(); sfxInit(); if (ph === 'pick') return; tap(); } else if (ph === 'pick' && e.key === 'ArrowLeft') choose('Alive'); else if (ph === 'pick' && e.key === 'ArrowRight') choose('Dead'); };
-    document.addEventListener('keydown', onKey);
+    const onKey = e => { if (!cv.isConnected) { document.removeEventListener('keydown', onKey); return; } if (!root || !root.classList.contains('on')) return; const tg = e.target, ed = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)); if (ed) return; if (e.code === 'Space') { e.preventDefault(); sfxInit(); if (ph === 'pick') return; tap(); } else if (ph === 'pick' && e.key === 'ArrowLeft') choose('Alive'); else if (ph === 'pick' && e.key === 'ArrowRight') choose('Dead'); };
+    document.addEventListener('keydown', onKey); offKey = () => document.removeEventListener('keydown', onKey);
     function choose(side) { if (ph !== 'pick') return; sfxInit(); pk = side; ph = 'intro'; t = 0; }
     function result() {
       if (!pk) return; const fv = fin(); if (fv.w === 'Draw') { rs.textContent = '🤝 Draw: your streak is safe.'; return; }
@@ -2733,11 +2741,9 @@ pc.addEventListener('click', e => {
   }
   function render() {
     const body = root.querySelector('#wr-body'), d = data, f = d.facts; body.innerHTML = '';
-    body.appendChild($('div', 'wr-kicker', '⚔ BATTLE #' + f.id));
-    body.appendChild($('h2', 'wr-h', d.headline));
-    body.appendChild($('div', 'wr-sub', `Round ${f.row} → ${f.row + 1} · Rule 30 plays the battle, an AI tells the story`));
-    const hw = $('div', 'wr-how'); hw.innerHTML = '<b>HOW TO PLAY</b><br>1. Back ALIVE or DEAD.<br>2. A scanner crosses the row: <span class="hb">■ cell born = +1 ALIVE</span> <span class="hd">□ cell dies = +1 DEAD</span><br>3. TAP (or SPACE) when the red ring hits the circle: each hit adds boost points to YOUR side. Combos pay more, bad taps cost you. You can flip the result: win the battle and build a streak!'; body.appendChild(hw);
     arena(body, f);
+    body.appendChild($('div', 'wr-sec', '⚔ Battle #' + f.id + ' · round ' + f.row + ' → ' + (f.row + 1)));
+    body.appendChild($('h2', 'wr-h', d.headline));
     body.appendChild($('div', 'wr-sec', 'Army size (cells on the row)'));
     const tot = f.alive + f.dead, bars = $('div', 'wr-bars');
     bars.appendChild(bar('ALIVE', f.alive, tot, 'a')); bars.appendChild(bar('DEAD', f.dead, tot, 'd')); body.appendChild(bars);
