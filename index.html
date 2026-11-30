@@ -883,6 +883,85 @@ html.ac-open { overflow: hidden; }
 .ac-shbtns button, .ac-shbtns a { background: #d42a00; border: 0; color: #fff; padding: .5rem .8rem; font-weight: 700; letter-spacing: .06em; font-size: .62rem; cursor: pointer; font-family: inherit; text-decoration: none; box-shadow: 0 2px 0 #7a1500; }
 .ac-shbtns button:last-child { background: transparent; border: 1px solid #444; color: #bbb; box-shadow: none; }
 .ac-shnote { margin-top: .5rem; font-size: .52rem; color: #888; line-height: 1.4; }
+/*WRCSS-START*/
+/* War room */
+#wr-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.78); z-index: 9300; display: none; align-items: center; justify-content: center; padding: 1rem; }
+#wr-overlay.on { display: flex; }
+#wr-card { position: relative; width: 100%; max-width: 520px; max-height: min(90vh, 760px); overflow-y: auto; background: #0b0b0b; border: 1px solid #2a2a2a; color: #f0ebe0; font-family: 'Space Mono', monospace; padding: 1.1rem 1.1rem 1.2rem; }
+#wr-x { position: absolute; top: .4rem; right: .5rem; background: none; border: 0; color: #888; font-size: 1rem; cursor: pointer; padding: .3rem .5rem; }
+html.wr-open { overflow: hidden; }
+.wr-kicker { font-size: .58rem; letter-spacing: .14em; color: #d42a00; font-weight: 700; padding-right: 2rem; }
+.wr-h { font-size: 1.15rem; line-height: 1.25; margin: .5rem 0 .3rem; color: #f0ebe0; font-weight: 700; }
+.wr-sub { font-size: .58rem; color: #888; line-height: 1.5; margin-bottom: .9rem; }
+.wr-bars { display: grid; gap: .4rem; }
+.wr-bar { display: grid; grid-template-columns: 3.2rem 1fr 2.6rem; align-items: center; gap: .5rem; font-size: .6rem; }
+.wr-bl { color: #bbb; font-weight: 700; letter-spacing: .06em; }
+.wr-bf { height: 12px; background: #1a1a1a; }
+.wr-bf i { display: block; height: 100%; }
+.wr-bar.a .wr-bf i { background: #f0ebe0; }
+.wr-bar.d .wr-bf i { background: #d42a00; }
+.wr-bn { text-align: right; color: #f0ebe0; }
+.wr-ter { margin-top: .8rem; font-size: .58rem; color: #999; }
+.wr-terrow { display: flex; gap: 1.2rem; margin-top: .25rem; font-size: .75rem; font-weight: 700; }
+.wr-terrow .a { color: #f0ebe0; } .wr-terrow .d { color: #d42a00; }
+.wr-win { margin: .9rem 0 .6rem; padding: .55rem .7rem; text-align: center; font-weight: 700; letter-spacing: .12em; font-size: .78rem; border: 1px solid #333; }
+.wr-win.a { background: #f0ebe0; color: #0b0b0b; border-color: #f0ebe0; }
+.wr-win.d { background: #d42a00; color: #fff; border-color: #d42a00; }
+.wr-p { font-size: .7rem; line-height: 1.6; color: #ddd; margin: .5rem 0; }
+.wr-q { font-size: .68rem; line-height: 1.5; color: #ccc; border-left: 2px solid #d42a00; padding-left: .6rem; margin: .5rem 0; font-style: italic; }
+.wr-q b { color: #ff6a3d; font-style: normal; }
+.wr-sec { margin: 1rem 0 .4rem; font-size: .58rem; letter-spacing: .1em; color: #999; text-transform: uppercase; }
+.wr-champs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.wr-champ { border: 1px solid #262626; background: #111; padding: .5rem .6rem; font-size: .6rem; }
+.wr-champ.a { border-top: 2px solid #f0ebe0; } .wr-champ.d { border-top: 2px solid #d42a00; }
+.wr-cn { font-size: .8rem; font-weight: 700; color: #f0ebe0; } .wr-cs { color: #888; margin-top: .1rem; } .wr-cb { margin-top: .3rem; color: #e6c65c; font-size: .54rem; }
+.wr-champ button, .wr-btns button, .wr-shbtns button, .wr-shbtns a, .wr-retry { background: #d42a00; border: 0; color: #fff; padding: .4rem .65rem; font-weight: 700; letter-spacing: .06em; font-size: .6rem; cursor: pointer; font-family: inherit; text-decoration: none; box-shadow: 0 2px 0 #7a1500; margin-top: .4rem; }
+.wr-btns { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
+.wr-btns button:last-child, .wr-shbtns button:last-child { background: transparent; border: 1px solid #444; color: #bbb; box-shadow: none; }
+.wr-hist { display: grid; gap: .15rem; font-size: .56rem; color: #999; }
+.wr-hr { background: none; border: 0; text-align: left; color: #999; font: inherit; cursor: pointer; padding: .1rem 0; }
+.wr-hr:hover { color: #f0ebe0; text-decoration: underline; }
+.wr-hr.a::before { content: '○ '; color: #f0ebe0; } .wr-hr.d::before { content: '● '; color: #d42a00; } .wr-hr.dr::before { content: '– '; }
+.wr-note { margin-top: .9rem; font-size: .5rem; color: #777; line-height: 1.5; }
+#wr-sh { position: absolute; inset: 0; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; padding: .8rem; }
+.wr-shbox { width: 100%; } .wr-shbox img { width: 100%; display: block; border: 1px solid #2a2a2a; } .wr-shbtns { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
+.wr-entry { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: 1rem 0 .4rem; }
+.wr-entry button { background: #d42a00; border: 0; color: #fff; padding: .6rem 1rem; font-weight: 700; letter-spacing: .08em; font-size: .68rem; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 #7a1500; }
+.wr-entry span { font-size: .62rem; color: #999; letter-spacing: .03em; }
+@media (max-width: 768px) { #wr-overlay { align-items: flex-end; padding: 0; } #wr-card { max-width: none; max-height: 90vh; } }
+.wr-chaos { display: flex; justify-content: space-between; margin-top: .8rem; padding: .4rem .6rem; border: 1px solid #3a2a10; background: #17120a; font-size: .6rem; letter-spacing: .08em; color: #999; }
+.wr-chaos b { color: #e6c65c; }
+
+.wr-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin: .2rem 0 .8rem; }
+.wr-chips button { background: transparent; border: 1px solid #333; color: #aaa; font-size: .54rem; letter-spacing: .06em; padding: .25rem .5rem; cursor: pointer; font-family: inherit; }
+.wr-chips button.on { background: #d42a00; border-color: #d42a00; color: #fff; }
+.wr-feed { display: grid; gap: .1rem; }
+.wr-fi { padding: .55rem 0; border-top: 1px solid #1c1c1c; }
+.wr-fi a { color: #f0ebe0; font-size: .72rem; line-height: 1.45; text-decoration: none; font-weight: 700; }
+.wr-fi a:hover { color: #ff6a3d; text-decoration: underline; }
+.wr-fm { margin-top: .25rem; font-size: .54rem; color: #888; }
+.wr-ft { display: inline-block; padding: .05rem .35rem; border: 1px solid #444; color: #bbb; letter-spacing: .06em; margin-right: .2rem; }
+.wr-ft.t-ransomware, .wr-ft.t-breach, .wr-ft.t-ddos, .wr-ft.t-attack { border-color: #d42a00; color: #ff6a3d; }
+.wr-ft.t-vulnerability, .wr-ft.t-malware, .wr-ft.t-phishing, .wr-ft.t-outage { border-color: #e6c65c; color: #e6c65c; }
+.wr-entry button.alt { background: transparent; border: 1px solid #d42a00; color: #f0ebe0; box-shadow: none; }
+
+/* news ticker */
+#news-ticker { display: flex; align-items: stretch; border-top: 1px solid #222; border-bottom: 1px solid #222; background: #0b0b0b; overflow: hidden; margin-bottom: 1rem; font-family: 'Space Mono', monospace; }
+#news-ticker[hidden] { display: none; }
+#news-ticker:not([hidden]) + .pyr-head { border-top: 0; padding-top: 0; }
+#nt-label { flex: none; background: #d42a00; color: #fff; border: 0; font: 700 .58rem 'Space Mono', monospace; letter-spacing: .1em; padding: .6rem .8rem; cursor: pointer; white-space: nowrap; }
+#nt-view { flex: 1; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
+#nt-track { display: flex; width: max-content; animation: nt-scroll var(--nt-dur, 120s) linear infinite; }
+#news-ticker:hover #nt-track, #news-ticker:active #nt-track { animation-play-state: paused; }
+.nt-set { display: flex; flex: none; align-items: center; }
+.nt-i { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; font-size: .66rem; color: #ddd; text-decoration: none; white-space: nowrap; }
+.nt-i:hover { color: #ff6a3d; }
+.nt-i .wr-ft { margin: 0; font-size: .52rem; }
+.nt-m { color: #777; font-size: .58rem; }
+.nt-sep { color: #d42a00; font-size: .7rem; }
+@keyframes nt-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { #nt-track { animation: none; } #nt-view { overflow-x: auto; } }
+/*WRCSS-END*/
 .ac-mintbtn { display: block; margin: .5rem auto 0; background: #d42a00; border: 0; color: #fff; padding: .45rem .9rem; font-weight: 700; letter-spacing: .08em; font-size: .62rem; cursor: pointer; box-shadow: 0 2px 0 #7a1500; font-family: inherit; }
 .agent-chip .ac-talk { margin-left: .35rem; opacity: .8; }
 @media (max-width: 768px) { #ac-overlay { align-items: flex-end; padding: 0; } #ac-card { max-width: none; max-height: 88vh; } }
@@ -1388,6 +1467,54 @@ html.lt .ac-shbox img{border:1px solid #d5d2cd}
 html.lt .ac-shbtns button,html.lt .ac-shbtns a{box-shadow:0 2px 0 #a52800}
 html.lt .ac-shbtns button:last-child{border:1px solid #bbb9b4;color:#444342}
 html.lt .ac-shnote{color:#777673}
+html.lt #wr-overlay{background:rgba(247,244,239,.78)}
+html.lt #wr-card{background:#f4f1eb;border:1px solid #d5d2cd;color:#171716}
+html.lt #wr-x{color:#777673}
+html.lt .wr-h{color:#171716}
+html.lt .wr-sub{color:#777673}
+html.lt .wr-bl{color:#444342}
+html.lt .wr-bf{background:#e5e2dd}
+html.lt .wr-bar.a .wr-bf i{background:#171716}
+html.lt .wr-bn{color:#171716}
+html.lt .wr-ter{color:#666562}
+html.lt .wr-terrow .a{color:#171716}
+html.lt .wr-win{border:1px solid #cccac5}
+html.lt .wr-win.a{background:#171716;color:#f4f1eb;border-color:#171716}
+html.lt .wr-p{color:#222221}
+html.lt .wr-q{color:#333231}
+html.lt .wr-q b{color:#a32600}
+html.lt .wr-sec{color:#666562}
+html.lt .wr-champ{border:1px solid #d9d6d1;background:#eeebe6}
+html.lt .wr-champ.a{border-top:2px solid #171716}
+html.lt .wr-cn{color:#171716}
+html.lt .wr-cs{color:#777673}
+html.lt .wr-cb{color:#8d7216}
+html.lt .wr-champ button,html.lt .wr-btns button,html.lt .wr-shbtns button,html.lt .wr-shbtns a,html.lt .wr-retry{box-shadow:0 2px 0 #a52800}
+html.lt .wr-btns button:last-child,html.lt .wr-shbtns button:last-child{border:1px solid #bbb9b4;color:#444342}
+html.lt .wr-hist{color:#666562}
+html.lt .wr-hr{color:#666562}
+html.lt .wr-hr:hover{color:#171716}
+html.lt .wr-hr.a::before{color:#171716}
+html.lt .wr-note{color:#888683}
+html.lt #wr-sh{background:rgba(247,244,239,.9)}
+html.lt .wr-shbox img{border:1px solid #d5d2cd}
+html.lt .wr-entry button{box-shadow:0 2px 0 #a52800}
+html.lt .wr-entry span{color:#666562}
+html.lt .wr-chaos{background:#eeece6;color:#666562}
+html.lt .wr-chaos b{color:#8d7216}
+html.lt .wr-chips button{border:1px solid #cccac5;color:#555452}
+html.lt .wr-fi{border-top:1px solid #e3e0db}
+html.lt .wr-fi a{color:#171716}
+html.lt .wr-fi a:hover{color:#a32600}
+html.lt .wr-fm{color:#777673}
+html.lt .wr-ft{border:1px solid #bbb9b4;color:#444342}
+html.lt .wr-ft.t-ransomware,html.lt .wr-ft.t-breach,html.lt .wr-ft.t-ddos,html.lt .wr-ft.t-attack{color:#a32600}
+html.lt .wr-ft.t-vulnerability,html.lt .wr-ft.t-malware,html.lt .wr-ft.t-phishing,html.lt .wr-ft.t-outage{color:#8d7216}
+html.lt .wr-entry button.alt{color:#171716}
+html.lt #news-ticker{border-top:1px solid #dddad5;border-bottom:1px solid #dddad5;background:#f4f1eb}
+html.lt .nt-i{color:#222221}
+html.lt .nt-i:hover{color:#a32600}
+html.lt .nt-m{color:#888683}
 html.lt .ac-mintbtn{box-shadow:0 2px 0 #a52800}
 html.lt .rng-header h3{color:#171716}
 html.lt .rng-sub{color:#666562}
@@ -1576,7 +1703,7 @@ html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
       This is what the Pyramid lets you hold: each agent, Alive or Dead, is one small step of that chaos, a local state whose meaning only emerges from the whole.
     </p>
     <p class="lead">
-      Each cell of the Rule 30 Pyramid is a unique AI Agent — <strong>Alive (1)</strong> or <strong>Dead (0)</strong> — whose state is determined by its neighbors, generated by Rule 30's mathematical chaos, and immutably recorded in a smart contract on Ethereum. Mint an AI Agent - Alive or Dead - on Rule 30 Pyramid and automatically receive <strong>3,000 Rule 30</strong> tokens ($R30), tradable on the market once the pyramid is fully minted. And an agent is not silent: <strong>click any minted cell and talk to it</strong>. It answers out loud if you wish, in English, French, Spanish, Italian or Chinese, knows the project live, and can bring its neighbours into the conversation. Share the moment as a card on X. Visitors get 3 free messages; whoever mints an agent chats without limits.
+      Each cell of the Rule 30 Pyramid is a unique AI Agent — <strong>Alive (1)</strong> or <strong>Dead (0)</strong> — whose state is determined by its neighbors, generated by Rule 30's mathematical chaos, and immutably recorded in a smart contract on Ethereum. Mint an AI Agent - Alive or Dead - on Rule 30 Pyramid and automatically receive <strong>3,000 Rule 30</strong> tokens ($R30), tradable on the market once the pyramid is fully minted. And an agent is not silent: <strong>click any minted cell and talk to it</strong>. It answers out loud if you wish, in five languages, knows the project live, and can call its neighbours into the conversation. <strong>Launch a battle</strong> between Alive and Dead cells, played by Rule 30 and told by an AI, and follow the real attacks making headlines in the live <strong>cyber feed</strong>. Visitors get 3 free messages and 3 free battles; whoever mints an agent plays without limits.
     </p>
     <div class="stats">
       <div class="stat"><div class="stat-l">Agents Minted</div><div class="stat-v r" id="s-minted">0</div></div>
@@ -1593,6 +1720,7 @@ html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
       <div><span class="pct">30% owner allocation</span>3,000 agents · 9,000,000 $R30<span class="note">The founder's share, also used for liquidity, exchange listings and token burns.</span></div>
       <div><span class="pct">70% public mint</span>7,000 agents · 21,000,000 $R30<span class="note">First come, first served.</span></div>
     </div>
+    <div class="wr-entry" style="margin-top:1.2rem;"><button type="button" id="wr-open" onclick="openWarRoom()">⚔ LAUNCH A BATTLE: ALIVE vs DEAD</button><button type="button" class="alt" id="cf-open" onclick="openCyberFeed()">📡 CYBER FEED</button><span>Launch an Alive vs Dead battle whenever you want, played by Rule 30 itself. Plus the real attacks making headlines.</span></div>
   </div>
     <div class="shell-side">
     <div class="agent-box">
@@ -1634,6 +1762,7 @@ html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
 
 <!-- GLOBAL PYRAMID -->
 <section class="pyr-section">
+  <div id="news-ticker" hidden aria-label="Cyber news"><button type="button" id="nt-label">📡 CYBER FEED</button><div id="nt-view"><div id="nt-track"></div></div></div>
   <div class="pyr-head">
     <h2>MINT AI AGENTS 🤖 ON RULE 30 PYRAMID 🔺</h2>
     <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:nowrap;background:#0f0f0f;border:1px solid #222;padding:.5rem .9rem;">
@@ -2089,7 +2218,7 @@ pc.addEventListener('click', e => {
 // ── TALK TO YOUR AGENT (demo: scripted personalities, no AI model yet) ─────────────────
 (function () {
   // Paste the URL of your Cloudflare Worker here (e.g. 'https://r30-agent.YOURNAME.workers.dev'). Empty = scripted personalities only.
-  const AGENT_API = 'https://r30-agent.dfssgdffgx.workers.dev/';
+  const AGENT_API = 'https://r30-agent.dfssgdffgx.workers.dev/'; window.R30_AGENT_API = AGENT_API;
   function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const SYL1 = ['ka','ve','ori','zu','mi','tal','ny','bre','sol','ix','lu','dra','pho','ae','qui','hex','ru','sen'];
   const SYL2 = ['rin','vex','dan','lor','mus','thos','kai','nel','zor','pha','dux','mir','tek','lis'];
@@ -2391,6 +2520,214 @@ pc.addEventListener('click', e => {
   };
   window.closeAgentChat = function () { stopSpeak(); closeShare(); if (root) root.classList.remove('on'); document.documentElement.classList.remove('ac-open'); };
 })();
+
+/*WR-START*/
+// ── WAR ROOM: Alive-vs-Dead battles launched on demand (facts from Rule 30, story by the AI) ──────────
+(function () {
+  let root = null, data = null;
+  const FREE_BATTLES = 3, FREE_KEY = 'r30_war_free', HIST_KEY = 'r30_war_hist';
+  let freeMem = 0;
+  const $ = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const isMinted = (r, c) => (typeof minted !== 'undefined') && minted[r] && minted[r][c];
+  const isMine = (r, c) => (typeof myAgents !== 'undefined') && myAgents.some(a => a.r === r && a.c === c);
+  const isOwner = () => (typeof myAgents !== 'undefined') && myAgents.length > 0;
+  const getFree = () => { try { const v = parseInt(localStorage.getItem(FREE_KEY) || '0', 10); return Math.max(isNaN(v) ? 0 : v, freeMem); } catch (e) { return freeMem; } };
+  const addFree = () => { freeMem = getFree() + 1; try { localStorage.setItem(FREE_KEY, String(freeMem)); } catch (e) {} };
+  const getHist = () => { try { const h = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); return Array.isArray(h) ? h.filter(x => x && typeof x.id === 'string') : []; } catch (e) { return []; } };
+  const pushHist = d => { const f = d.facts; let h = getHist().filter(x => x.id !== f.id); h.unshift({ id: f.id, row: f.row, winner: f.winner, net: f.net }); h = h.slice(0, 8); try { localStorage.setItem(HIST_KEY, JSON.stringify(h)); } catch (e) {} };
+  const setHash = id => { try { history.replaceState(null, '', location.pathname + location.search + (id ? '#battle=' + id : '')); } catch (e) {} };
+  const parseId = s => { const m = /^([0-9a-z]{1,7})(?:-(\d{1,2})-(\d{1,3}))?$/.exec(String(s || '')); return m ? { seed: parseInt(m[1], 36), focus: m[2] ? { r: +m[2], c: +m[3] } : null } : null; };
+  const newSeed = () => { try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch (e) { return Math.floor(Math.random() * 4294967296); } };
+  function ensureUI() {
+    if (root) return;
+    root = $('div'); root.id = 'wr-overlay';
+    root.innerHTML = '<div id="wr-card" role="dialog" aria-label="Battle"><button id="wr-x" aria-label="Close">&#x2715;</button><div id="wr-body"></div></div>';
+    document.body.appendChild(root);
+    root.addEventListener('click', e => { if (e.target === root) closeWar(); });
+    root.querySelector('#wr-x').onclick = closeWar;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('on')) { const m = root.querySelector('#wr-sh'); if (m) m.remove(); else closeWar(); } });
+  }
+  function closeWar() { if (root) root.classList.remove('on'); document.documentElement.classList.remove('wr-open'); if (/#battle=/.test(location.hash)) setHash(''); }
+  function bar(label, n, total, cls) {
+    const w = $('div', 'wr-bar ' + cls), l = $('span', 'wr-bl', label), f = $('div', 'wr-bf'), i = $('i'); i.style.width = Math.max(2, n / total * 100).toFixed(1) + '%'; f.appendChild(i);
+    w.appendChild(l); w.appendChild(f); w.appendChild($('span', 'wr-bn', n.toLocaleString())); return w;
+  }
+  const chaosOf = f => (typeof f.chaos === 'number' ? f.chaos : Math.round((f.toAlive + f.toDead) / (2 * (f.row + 1) + 1) * 100));
+  const chaosLbl = c => c >= 61 ? 'CRITICAL' : c >= 55 ? 'SEVERE' : c >= 49 ? 'TURBULENT' : 'CALM';
+  function showMsg(kicker, text, btnLabel, fn) {
+    const body = root.querySelector('#wr-body'); body.innerHTML = '';
+    body.appendChild($('div', 'wr-kicker', kicker)); body.appendChild($('p', 'wr-p', text));
+    if (btnLabel) { const b = $('button', 'wr-retry', btnLabel); b.type = 'button'; b.onclick = fn; body.appendChild(b); }
+  }
+  function render() {
+    const body = root.querySelector('#wr-body'), d = data, f = d.facts; body.innerHTML = '';
+    body.appendChild($('div', 'wr-kicker', '⚔ BATTLE #' + f.id));
+    body.appendChild($('h2', 'wr-h', d.headline));
+    body.appendChild($('div', 'wr-sub', `Front line: row ${f.row} → row ${f.row + 1} of the pyramid · played by Rule 30, told by an AI`));
+    const tot = f.alive + f.dead, bars = $('div', 'wr-bars');
+    bars.appendChild(bar('ALIVE', f.alive, tot, 'a')); bars.appendChild(bar('DEAD', f.dead, tot, 'd')); body.appendChild(bars);
+    const ch0 = chaosOf(f), cx = $('div', 'wr-chaos'); cx.appendChild($('span', null, 'CHAOS INDEX')); cx.appendChild($('b', null, ch0 + '% · ' + chaosLbl(ch0))); body.appendChild(cx);
+    const ter = $('div', 'wr-ter'); ter.appendChild($('div', null, 'Ground won in the next generation'));
+    const tl = $('div', 'wr-terrow'); tl.appendChild($('span', 'a', `Alive +${f.toAlive}`)); tl.appendChild($('span', 'd', `Dead +${f.toDead}`)); ter.appendChild(tl); body.appendChild(ter);
+    body.appendChild($('div', 'wr-win ' + (f.winner === 'Draw' ? 'dr' : f.winner === 'Alive' ? 'a' : 'd'), f.winner === 'Draw' ? 'DRAW' : `${f.winner.toUpperCase()} WINS BY ${Math.abs(f.net)}`));
+    d.paragraphs.forEach(p => body.appendChild($('p', 'wr-p', p)));
+    (d.quotes || []).forEach(q => { const e = $('div', 'wr-q'); e.appendChild($('b', null, q.name)); e.appendChild(document.createTextNode(' “' + q.text + '”')); body.appendChild(e); });
+    body.appendChild($('div', 'wr-sec', 'Champions'));
+    const cg = $('div', 'wr-champs');
+    f.champions.forEach(ch => {
+      const c = $('div', 'wr-champ ' + (ch.side === 'Alive' ? 'a' : 'd')), mint = isMinted(ch.r, ch.c), mine = isMine(ch.r, ch.c);
+      c.appendChild($('div', 'wr-cn', ch.name)); c.appendChild($('div', 'wr-cs', `${ch.side} · ${ch.arch}`)); c.appendChild($('div', 'wr-cs', `[${ch.r},${ch.c}]`));
+      c.appendChild($('div', 'wr-cb', ch.challenger ? '⚔ CHALLENGER' + (mine ? ' · YOUR AGENT' : '') : mine ? '★ YOUR AGENT' : mint ? '★ minted' : 'not minted yet'));
+      if (mint) { const b = $('button', null, '💬 Talk'); b.type = 'button'; b.onclick = () => { closeWar(); if (window.openAgentChat) window.openAgentChat(ch.r, ch.c); }; c.appendChild(b); }
+      cg.appendChild(c);
+    });
+    body.appendChild(cg);
+    const h = getHist();
+    if (h.length > 1) {
+      body.appendChild($('div', 'wr-sec', 'Your recent battles'));
+      const hl = $('div', 'wr-hist'); h.forEach(x => { const r = $('button', 'wr-hr ' + (x.winner === 'Alive' ? 'a' : x.winner === 'Dead' ? 'd' : 'dr'), `#${x.id} · row ${x.row} · ${x.winner === 'Draw' ? 'draw' : x.winner + ' +' + Math.abs(x.net)}`); r.type = 'button'; r.onclick = () => launch({ id: x.id }); hl.appendChild(r); }); body.appendChild(hl);
+    }
+    const bt = $('div', 'wr-btns');
+    const nb = $('button', null, '⚔ New battle'); nb.type = 'button'; nb.onclick = () => launch({ fresh: true }); bt.appendChild(nb);
+    if (isOwner()) { const fb = $('button', null, '🛡 Fight with my agent'); fb.type = 'button'; fb.onclick = () => launch({ fresh: true, mine: true }); bt.appendChild(fb); }
+    const sb = $('button', null, '📤 Share'); sb.type = 'button'; sb.onclick = share; bt.appendChild(sb);
+    const cb = $('button', null, 'Close'); cb.type = 'button'; cb.onclick = closeWar; bt.appendChild(cb); body.appendChild(bt);
+    body.appendChild($('div', 'wr-note', 'Chaos index = share of cells that changed state in one generation. A fictional spectacle: the numbers come from Rule 30 and are identical for everyone who replays this battle; the story is written by an AI. No tokens are at stake.' + (isOwner() ? '' : ' Visitors get ' + FREE_BATTLES + ' free battles; owners launch unlimited ones.')));
+  }
+  function wrapT(x, text, maxW) {
+    const out = []; let line = '';
+    for (const w of String(text).split(/\s+/)) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }
+    if (line) out.push(line); return out;
+  }
+  function card() {
+    const f = data.facts, W = 1200, H = 675, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), FONT = "'Space Mono', ui-monospace, Menlo, Consolas, monospace";
+    x.fillStyle = '#0b0b0b'; x.fillRect(0, 0, W, H); x.strokeStyle = '#2a2a2a'; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2); x.fillStyle = '#d42a00'; x.fillRect(0, 0, 10, H);
+    x.fillStyle = '#d42a00'; x.font = `700 22px ${FONT}`; x.fillText('⚔ BATTLE #' + f.id, 56, 64);
+    x.textAlign = 'right'; x.fillStyle = '#777'; x.font = `18px ${FONT}`; x.fillText('$R30 · RULE 30 PYRAMID', W - 56, 64); x.textAlign = 'left';
+    x.fillStyle = '#f0ebe0'; x.font = `700 44px ${FONT}`; const hl = wrapT(x, data.headline, W - 112).slice(0, 2); hl.forEach((l, i) => x.fillText(l, 56, 136 + i * 54));
+    let y = 136 + hl.length * 54 + 14; x.fillStyle = '#888'; x.font = `20px ${FONT}`; x.fillText(`Front line: row ${f.row} → row ${f.row + 1}`, 56, y); y += 46;
+    const tot = f.alive + f.dead, bw = W - 112 - 190;
+    [['ALIVE', f.alive, '#f0ebe0'], ['DEAD', f.dead, '#d42a00']].forEach(([lb, n, col], i) => {
+      const by = y + i * 56; x.fillStyle = '#bbb'; x.font = `700 22px ${FONT}`; x.fillText(lb, 56, by + 24);
+      x.fillStyle = '#1a1a1a'; x.fillRect(170, by, bw, 32); x.fillStyle = col; x.fillRect(170, by, Math.max(4, bw * n / tot), 32);
+      x.fillStyle = '#f0ebe0'; x.font = `700 22px ${FONT}`; x.textAlign = 'right'; x.fillText(String(n), W - 56, by + 25); x.textAlign = 'left';
+    });
+    y += 150; x.font = `700 40px ${FONT}`; x.fillStyle = f.winner === 'Dead' ? '#d42a00' : '#f0ebe0';
+    x.fillText(f.winner === 'Draw' ? 'DRAW' : `${f.winner.toUpperCase()} WINS BY ${Math.abs(f.net)}`, 56, y);
+    x.fillStyle = '#999'; x.font = `20px ${FONT}`; x.fillText(`Ground won in the next generation: Alive +${f.toAlive} · Dead +${f.toDead}`, 56, y + 40);
+    const cc = chaosOf(f); x.fillStyle = '#e6c65c'; x.font = `700 20px ${FONT}`; x.fillText(`CHAOS INDEX ${cc}% · ${chaosLbl(cc)}`, 56, y + 76);
+    const names = side => f.champions.filter(c => c.side === side).map(c => c.name + (c.challenger ? ' ⚔' : '')).join(' · ');
+    x.fillStyle = '#f0ebe0'; x.font = `20px ${FONT}`; x.fillText('Champions   Alive: ' + names('Alive'), 56, y + 120);
+    x.fillStyle = '#d42a00'; x.fillText('                      Dead:  ' + names('Dead'), 56, y + 148);
+    x.fillStyle = '#777'; x.font = `18px ${FONT}`; x.fillText('Numbers from Rule 30 · story by an AI · replay it: ruloshi.github.io/r30/#battle=' + f.id, 56, H - 34);
+    return cv;
+  }
+  function share() {
+    const old = root.querySelector('#wr-sh'); if (old) old.remove();
+    const cv = card(), f = data.facts, m = $('div'), url = 'https://ruloshi.github.io/r30/#battle=' + f.id; m.id = 'wr-sh';
+    m.innerHTML = '<div class="wr-shbox"><img alt="Share card"><div class="wr-shbtns"></div><div class="wr-note">X cannot attach the image from a link: download it, then add it to your post. The link replays this exact battle.</div></div>';
+    m.querySelector('img').src = cv.toDataURL('image/png'); const bt = m.querySelector('.wr-shbtns');
+    const text = `Battle #${f.id} on the Rule 30 Pyramid: ${f.winner === 'Draw' ? 'a draw' : f.winner + ' wins'} on row ${f.row} (Alive ${f.alive} vs Dead ${f.dead}, chaos index ${chaosOf(f)}%). Rule 30 plays, AI agents tell the story. Replay it:`;
+    const dl = () => cv.toBlob(b => { if (!b) return; const u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = `r30-battle-${f.id}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png');
+    const b1 = $('button', null, '⬇ Download image'); b1.type = 'button'; b1.onclick = dl; bt.appendChild(b1);
+    const a1 = $('a', null, 'Post on X'); a1.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url) + '&hashtags=Rule30,AIAgents'; a1.target = '_blank'; a1.rel = 'noopener'; bt.appendChild(a1);
+    if (navigator.share && navigator.canShare) { const b2 = $('button', null, 'Share…'); b2.type = 'button'; b2.onclick = () => cv.toBlob(b => { if (!b) return; const file = new File([b], 'r30-battle.png', { type: 'image/png' }); if (navigator.canShare({ files: [file] })) navigator.share({ files: [file], text, url }).catch(() => {}); else dl(); }, 'image/png'); bt.appendChild(b2); }
+    const b3 = $('button', null, 'Close'); b3.type = 'button'; b3.onclick = () => m.remove(); bt.appendChild(b3);
+    m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+    root.querySelector('#wr-card').appendChild(m);
+  }
+  // ── Cyber feed: real headlines from public security news sources (links out; nothing rewritten) ──
+  let feed = null, feedAt = 0, feedTag = 'All';
+  const ago = iso => { const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000)); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  function renderFeed() {
+    const body = root.querySelector('#wr-body'); body.innerHTML = '';
+    body.appendChild($('div', 'wr-kicker', '📡 CYBER FEED'));
+    body.appendChild($('h2', 'wr-h', 'Attacks and outages making headlines'));
+    body.appendChild($('div', 'wr-sub', 'Headlines from public cybersecurity news sources (' + (feed.sources || []).join(', ') + '). Not verified by us: each line opens the original article. Updated ' + ago(feed.at) + '.'));
+    const tags = ['All'].concat(Array.from(new Set(feed.items.map(x => x.g))).sort());
+    const chips = $('div', 'wr-chips'); tags.forEach(t => { const c = $('button', t === feedTag ? 'on' : '', t); c.type = 'button'; c.onclick = () => { feedTag = t; renderFeed(); }; chips.appendChild(c); }); body.appendChild(chips);
+    const list = $('div', 'wr-feed');
+    feed.items.filter(x => feedTag === 'All' || x.g === feedTag).slice(0, 30).forEach(x => {
+      if (!/^https:\/\//.test(x.u)) return;
+      const row = $('div', 'wr-fi'), a = $('a', null, x.t); a.href = x.u; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+      const meta = $('div', 'wr-fm'); meta.appendChild($('span', 'wr-ft t-' + x.g.toLowerCase(), x.g)); meta.appendChild(document.createTextNode(' ' + x.s + ' · ' + ago(x.d)));
+      row.appendChild(a); row.appendChild(meta); list.appendChild(row);
+    });
+    body.appendChild(list);
+    const bt = $('div', 'wr-btns'), cb = $('button', null, 'Close'); cb.type = 'button'; cb.onclick = closeWar; bt.appendChild(cb); body.appendChild(bt);
+    body.appendChild($('div', 'wr-note', 'Feed shown for information only. Titles and links belong to their publishers. Not financial or security advice.'));
+  }
+  window.openCyberFeed = function () {
+    ensureUI(); root.classList.add('on'); document.documentElement.classList.add('wr-open');
+    const body = root.querySelector('#wr-body'), API = window.R30_AGENT_API;
+    if (feed && Date.now() - feedAt < 600000) { renderFeed(); return; }
+    body.innerHTML = ''; body.appendChild($('div', 'wr-kicker', '📡 CYBER FEED')); body.appendChild($('p', 'wr-p', 'Fetching the latest headlines…'));
+    if (!API) { body.lastChild.textContent = 'The feed is not connected yet.'; return; }
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ mode: 'feed' }) })
+      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(d => { if (!d || !Array.isArray(d.items) || !d.items.length) throw new Error('bad'); feed = d; feedAt = Date.now(); if (root.classList.contains('on')) renderFeed(); })
+      .catch(() => { clearTimeout(to); body.innerHTML = ''; body.appendChild($('div', 'wr-kicker', '📡 CYBER FEED')); body.appendChild($('p', 'wr-p', 'The feed is unavailable right now. Try again in a moment.')); const b = $('button', 'wr-retry', 'Retry'); b.type = 'button'; b.onclick = window.openCyberFeed; body.appendChild(b); });
+  };
+
+
+  // ── News ticker: the cyber feed scrolling in a loop above the mint section ──
+  function loadFeed(cb, fail) {
+    const API = window.R30_AGENT_API;
+    if (feed && Date.now() - feedAt < 600000) { cb(feed); return; }
+    if (!API) { if (fail) fail(); return; }
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 30000);
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ mode: 'feed' }) })
+      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(d => { if (!d || !Array.isArray(d.items) || !d.items.length) throw new Error('bad'); feed = d; feedAt = Date.now(); cb(d); })
+      .catch(() => { clearTimeout(to); if (fail) fail(); });
+  }
+  function buildTicker() {
+    const box = document.getElementById('news-ticker'); if (!box) return;
+    const track = box.querySelector('#nt-track'), lbl = box.querySelector('#nt-label'); if (lbl) lbl.onclick = () => window.openCyberFeed();
+    const paint = d => {
+      const items = d.items.filter(x => /^https:\/\//.test(x.u)).slice(0, 20); if (!items.length) return;
+      const mkSet = () => { const set = $('div', 'nt-set'); items.forEach(x => { const a = $('a', 'nt-i'); a.href = x.u; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; a.appendChild($('span', 'wr-ft t-' + x.g.toLowerCase(), x.g)); a.appendChild(document.createTextNode(x.t)); a.appendChild($('span', 'nt-m', x.s + ' · ' + ago(x.d))); set.appendChild(a); set.appendChild($('span', 'nt-sep', '•')); }); return set; };
+      track.innerHTML = ''; const s1 = mkSet(), s2 = mkSet(); s2.setAttribute('aria-hidden', 'true'); track.appendChild(s1); track.appendChild(s2);
+      box.hidden = false;
+      requestAnimationFrame(() => { const w = s1.getBoundingClientRect().width || 3000; track.style.setProperty('--nt-dur', Math.max(40, Math.round(w / 55)) + 's'); });
+    };
+    const go = () => loadFeed(paint, () => { if (!track.children.length) box.hidden = true; });
+    go(); setInterval(() => { feedAt = 0; go(); }, 900000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(buildTicker, 1200)); else setTimeout(buildTicker, 1200);
+
+  // o: { fresh: true } new random battle · { fresh, mine } with one of my agents · { id } replay an existing battle (free)
+  function launch(o) {
+    ensureUI(); root.classList.add('on'); document.documentElement.classList.add('wr-open');
+    const body = root.querySelector('#wr-body'), API = window.R30_AGENT_API; o = o || {};
+    let seed, focus = null;
+    if (o.id) { const p = parseId(o.id); if (!p) { showMsg('⚔ BATTLE', 'This battle link is not valid.', 'New battle', () => launch({ fresh: true })); return; } seed = p.seed; focus = p.focus; }
+    else {
+      if (!isOwner() && getFree() >= FREE_BATTLES) {
+        showMsg('⚔ BATTLE', 'You have used your ' + FREE_BATTLES + ' free battles. Mint an agent to launch unlimited battles, and fight with your own agent.', 'Mint an agent', () => { closeWar(); const m = document.getElementById('btn-mint'); if (m && m.scrollIntoView) m.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        return;
+      }
+      seed = newSeed();
+      if (o.mine && isOwner()) { const ok = myAgents.filter(a => a.r >= 8 && a.r <= 98); if (ok.length) { const a = ok[Math.floor(Math.random() * ok.length)]; focus = { r: a.r, c: a.c }; } }
+    }
+    if (!API) { showMsg('⚔ BATTLE', 'The war room is not connected yet.'); return; }
+    showMsg('⚔ BATTLE', o.mine && focus ? 'Your agent steps onto the front line… the war correspondent is writing the report.' : 'The armies are lining up… the war correspondent is writing the report.');
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 45000);
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal, body: JSON.stringify({ mode: 'war', seed, focus }) })
+      .then(r => { clearTimeout(to); if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(d => {
+        if (!d || !d.facts || !d.paragraphs) throw new Error('bad');
+        if (!o.id && !isOwner()) addFree();
+        data = d; pushHist(d); setHash(d.facts.id); if (root.classList.contains('on')) render();
+      })
+      .catch(() => { clearTimeout(to); showMsg('⚔ BATTLE', 'The war room is quiet right now. Try again in a moment.', 'Retry', () => launch(o)); });
+  }
+  window.openWarRoom = function (id) { launch(typeof id === 'string' && id ? { id } : { fresh: true }); };
+  // open a shared battle link: ...#battle=ID
+  setTimeout(() => { const m = /[#&]battle=([0-9a-z-]{1,16})/.exec(location.hash || ''); if (m && !(root && root.classList.contains('on'))) window.openWarRoom(m[1]); }, 900);
+})();
+/*WR-END*/
 
 // ── MODAL ─────────────────────────────────
 // Put the mint window back in its initial state (after a previous successful mint)
