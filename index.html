@@ -898,22 +898,22 @@ html.wr-open { overflow: hidden; }
 .wr-bl { color: #bbb; font-weight: 700; letter-spacing: .06em; }
 .wr-bf { height: 12px; background: #1a1a1a; }
 .wr-bf i { display: block; height: 100%; }
-.wr-bar.a .wr-bf i { background: #f0ebe0; }
-.wr-bar.d .wr-bf i { background: #d42a00; }
+.wr-bar.a .wr-bf i { background: #0d0d0d; box-shadow: inset 0 0 0 1px #f5f2ec; }
+.wr-bar.d .wr-bf i { background: #f5f2ec; }
 .wr-bn { text-align: right; color: #f0ebe0; }
 .wr-ter { margin-top: .8rem; font-size: .58rem; color: #999; }
 .wr-terrow { display: flex; gap: 1.2rem; margin-top: .25rem; font-size: .75rem; font-weight: 700; }
-.wr-terrow .a { color: #f0ebe0; } .wr-terrow .d { color: #d42a00; }
+.wr-terrow .a { color: #f0ebe0; } .wr-terrow .d { color: #f0ebe0; }
 .wr-win { margin: .9rem 0 .6rem; padding: .55rem .7rem; text-align: center; font-weight: 700; letter-spacing: .12em; font-size: .78rem; border: 1px solid #333; }
-.wr-win.a { background: #f0ebe0; color: #0b0b0b; border-color: #f0ebe0; }
-.wr-win.d { background: #d42a00; color: #fff; border-color: #d42a00; }
+.wr-win.a { background: #0d0d0d; color: #f5f2ec; border-color: #f5f2ec; }
+.wr-win.d { background: #f5f2ec; color: #0d0d0d; border-color: #f5f2ec; }
 .wr-p { font-size: .7rem; line-height: 1.6; color: #ddd; margin: .5rem 0; }
 .wr-q { font-size: .68rem; line-height: 1.5; color: #ccc; border-left: 2px solid #d42a00; padding-left: .6rem; margin: .5rem 0; font-style: italic; }
 .wr-q b { color: #ff6a3d; font-style: normal; }
 .wr-sec { margin: 1rem 0 .4rem; font-size: .58rem; letter-spacing: .1em; color: #999; text-transform: uppercase; }
 .wr-champs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .wr-champ { border: 1px solid #262626; background: #111; padding: .5rem .6rem; font-size: .6rem; }
-.wr-champ.a { border-top: 2px solid #f0ebe0; } .wr-champ.d { border-top: 2px solid #d42a00; }
+.wr-champ.a { border-top: 2px solid #f0ebe0; } .wr-champ.d { border-top: 2px dashed #f0ebe0; }
 .wr-cn { font-size: .8rem; font-weight: 700; color: #f0ebe0; } .wr-cs { color: #888; margin-top: .1rem; } .wr-cb { margin-top: .3rem; color: #e6c65c; font-size: .54rem; }
 .wr-champ button, .wr-btns button, .wr-shbtns button, .wr-shbtns a, .wr-retry { background: #d42a00; border: 0; color: #fff; padding: .4rem .65rem; font-weight: 700; letter-spacing: .06em; font-size: .6rem; cursor: pointer; font-family: inherit; text-decoration: none; box-shadow: 0 2px 0 #7a1500; margin-top: .4rem; }
 .wr-btns { display: flex; gap: .5rem; margin-top: 1rem; flex-wrap: wrap; }
@@ -921,7 +921,7 @@ html.wr-open { overflow: hidden; }
 .wr-hist { display: grid; gap: .15rem; font-size: .56rem; color: #999; }
 .wr-hr { background: none; border: 0; text-align: left; color: #999; font: inherit; cursor: pointer; padding: .1rem 0; }
 .wr-hr:hover { color: #f0ebe0; text-decoration: underline; }
-.wr-hr.a::before { content: '○ '; color: #f0ebe0; } .wr-hr.d::before { content: '● '; color: #d42a00; } .wr-hr.dr::before { content: '– '; }
+.wr-hr.a::before { content: '■ '; color: #f0ebe0; } .wr-hr.d::before { content: '□ '; color: #f0ebe0; } .wr-hr.dr::before { content: '– '; }
 .wr-note { margin-top: .9rem; font-size: .5rem; color: #777; line-height: 1.5; }
 #wr-sh { position: absolute; inset: 0; background: rgba(0,0,0,.9); display: flex; align-items: center; justify-content: center; padding: .8rem; }
 .wr-shbox { width: 100%; } .wr-shbox img { width: 100%; display: block; border: 1px solid #2a2a2a; } .wr-shbtns { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .5rem; }
@@ -968,12 +968,16 @@ html.wr-open { overflow: hidden; }
 .nt-sep { color: #d42a00; font-size: .7rem; }
 @keyframes nt-scroll { to { transform: translateX(-50%); } }
 .wr-how { margin: .5rem 0; padding: .55rem .7rem; border: 1px dashed #555; font-size: .62rem; line-height: 1.7; color: #ccc; }
-.wr-how b { color: #e6c65c; letter-spacing: .1em; } .wr-how .hb { color: #f0ebe0; background: #2a2a2a; padding: 0 .3rem; } .wr-how .hd { color: #ff6a3d; background: #2a1008; padding: 0 .3rem; }
-.wr-pick { display: flex; gap: .5rem; margin: .4rem 0; } .wr-pick[hidden] { display: none; }
-.wr-pick button { flex: 1; padding: .8rem .4rem; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; border: 2px solid #f0ebe0; background: #f0ebe0; color: #000; }
-.wr-pick button.d { background: #d42a00; border-color: #d42a00; color: #fff; } .wr-pick button:active { transform: translateY(2px); }
+.wr-how b { color: #e6c65c; letter-spacing: .1em; } .wr-how .hb { color: #f5f2ec; background: #0d0d0d; border: 1px solid #f5f2ec; padding: 0 .3rem; } .wr-how .hd { color: #0d0d0d; background: #f5f2ec; padding: 0 .3rem; }
+.wr-pick { position: absolute; z-index: 3; left: 5%; right: 5%; bottom: 8%; display: flex; gap: .5rem; } .wr-pick[hidden] { display: none; }
+.wr-pick button { flex: 1; padding: 1rem .4rem; font: 700 .8rem 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; border: 2px solid #f5f2ec; background: #0d0d0d; color: #f5f2ec; }
+.wr-pick button.d { background: #f5f2ec; border-color: #f5f2ec; color: #0d0d0d; } .wr-pick button:active { transform: translateY(2px); }
 .wr-res { margin: .2rem 0 .6rem; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .05em; text-align: center; } .wr-res.ok { color: #6bff8a; } .wr-res.ko { color: #ff6a3d; }
 .wr-arena { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+html.lt .wr-terrow .d, html.lt .wr-hr.d::before { color: #171716; }
+html.lt .wr-win.d { border-color: #171716; }
+html.lt .wr-champ.d { border-top: 2px dashed #171716; }
+html.lt .wr-bar.d .wr-bf i { box-shadow: inset 0 0 0 1px #171716; }
 /*WRCSS-END*/
 .ac-mintbtn { display: block; margin: .5rem auto 0; background: #d42a00; border: 0; color: #fff; padding: .45rem .9rem; font-weight: 700; letter-spacing: .08em; font-size: .62rem; cursor: pointer; box-shadow: 0 2px 0 #7a1500; font-family: inherit; }
 .agent-chip .ac-talk { margin-left: .35rem; opacity: .8; }
@@ -2610,8 +2614,8 @@ pc.addEventListener('click', e => {
     const R = r30rows(MX), rows = R.rows, off = R.off;
     const wrap = $('div', 'wr-arena'), cv = $('canvas', 'wr-cv'), tb = $('div', 'wr-atb');
     cv.width = W; cv.height = H; wrap.appendChild(cv); body.appendChild(wrap);
-    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '⬜ BACK ALIVE'), pd = $('button', 'd', '🟥 BACK DEAD');
-    [pa, pd].forEach(b => { b.type = 'button'; pb.appendChild(b); }); body.appendChild(pb); body.appendChild(tb); body.appendChild(rs);
+    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '■ BACK ALIVE'), pd = $('button', 'd', '□ BACK DEAD');
+    [pa, pd].forEach(b => { b.type = 'button'; pb.appendChild(b); }); wrap.appendChild(pb); body.appendChild(tb); body.appendChild(rs);
     const bs = $('button'), br = $('button', null, '↻ REPLAY'), bk = $('button', null, '⏭ SKIP');
     [bs, br, bk].forEach(b => { b.type = 'button'; tb.appendChild(b); });
     const x = cv.getContext('2d'), still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2620,11 +2624,11 @@ pc.addEventListener('click', e => {
     const val = (row, k) => (k < -row || k > row ? 0 : rows[row][k + off]);
     const spawn = (k, kind, n) => {
       const px = W / 2 + (k - camX) * CS, py = FY + (SL - 1) * CS + 4; if (px < -8 || px > W + 8 || pt.length > 500) return;
-      for (let i = 0; i < n; i++) pt.push({ x: px, y: py, vx: (Math.random() - .5) * 70, vy: -(20 + Math.random() * 90), l: .45 + Math.random() * .5, c: kind ? ['#ff3b00', '#ff9d00', '#ffe066', '#fff'][i & 3] : ['#f0ebe0', '#fff', '#9fe8ff'][i % 3] });
+      for (let i = 0; i < n; i++) pt.push({ x: px, y: py, vx: (Math.random() - .5) * 70, vy: -(20 + Math.random() * 90), l: .45 + Math.random() * .5, c: kind ? ['#ff3b00', '#ff9d00', '#ffe066', '#fff'][i & 3] : ['#0d0d0d', '#444', '#ff6600'][i % 3] });
     };
     function start(skip) {
-      ph = (skip || still) ? 'intro' : 'pick'; pk = null; bo = cmb = bc = tsms = fbT = cl = mb = 0; lbi = -1; rs.textContent = ''; rs.className = 'wr-res'; t = 0; bot = E; ga = gd = 0; pt = []; shake = flash = 0; camX = -Math.max(0, E - 15); acc = 0; si = 0; lastK = -E - 1; tkA = 0; sB = sD = 0; rd = go = 0; sweepK = -E - 1; last = 0;
-      age = new Float32Array(N).fill(9); kd = new Uint8Array(N); if (still) finish();
+      ph = skip ? 'intro' : 'pick'; pk = null; bo = cmb = bc = tsms = fbT = cl = mb = 0; lbi = -1; rs.textContent = ''; rs.className = 'wr-res'; t = 0; bot = E; ga = gd = 0; pt = []; shake = flash = 0; camX = -Math.max(0, E - 15); acc = 0; si = 0; lastK = -E - 1; tkA = 0; sB = sD = 0; rd = go = 0; sweepK = -E - 1; last = 0;
+      age = new Float32Array(N).fill(9); kd = new Uint8Array(N);
     }
     function finish() {
       for (let k = lastK + 1; k <= E; k++) age[k + off] = 9;
@@ -2662,7 +2666,7 @@ pc.addEventListener('click', e => {
     }
     function big(txt, col, sz, y) { x.font = `700 ${sz}px 'Space Mono', monospace`; x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText(txt, W / 2 + 2, y + 2); x.fillStyle = col; x.fillText(txt, W / 2, y); }
     function draw() {
-      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#050505'; x.fillRect(0, 0, W, H);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, H);
       x.translate(Math.round((Math.random() - .5) * shake), Math.round((Math.random() - .5) * shake));
       const k0 = Math.floor(camX - W / 2 / CS) - 1, k1 = Math.ceil(camX + W / 2 / CS) + 1, sweeping = ph === 'intro' || ph === 'sweep' || ph === 'pick';
       for (let s = 0; s < SL; s++) {
@@ -2670,11 +2674,11 @@ pc.addEventListener('click', e => {
         const y = FY + s * CS; x.globalAlpha = s === SL - 1 ? 1 : .3 + .7 * s / (SL - 1);
         for (let k = k0; k <= k1; k++) {
           const px = Math.round(W / 2 + (k - camX) * CS - CS / 2), inT = k >= -row && k <= row, v = inT ? rows[row][k + off] : 0;
-          if (sweeping && s === SL - 1 && k > lastK) { x.fillStyle = inT ? (Math.random() < .5 ? '#262626' : '#383838') : '#0c0c0c'; x.fillRect(px, y, 7, 7); continue; }
-          let col = v ? '#f0ebe0' : inT ? '#1d1512' : '#0c0c0c';
+          if (sweeping && s === SL - 1 && k > lastK) { x.fillStyle = inT ? (Math.random() < .5 ? '#d9d4c9' : '#cec8bb') : '#f5f2ec'; x.fillRect(px, y, 7, 7); continue; }
+          let col = v ? '#0d0d0d' : inT ? '#ebe6dc' : '#f5f2ec';
           if (row === E && inT) {
             const a = age[k + off], kk = kd[k + off];
-            if (kk === 1 && a < .35) { const e = Math.round((1 - a / .35) * 3); x.fillStyle = '#fff'; x.fillRect(px - e, y - e, 7 + 2 * e, 7 + 2 * e); }
+            if (kk === 1 && a < .35) { const e = Math.round((1 - a / .35) * 3); x.fillStyle = '#ff6600'; x.fillRect(px - e, y - e, 7 + 2 * e, 7 + 2 * e); }
             else if (kk === 2 && a < .8) col = a < .2 ? '#ffe066' : a < .45 ? '#ff5a1a' : '#6b1a08';
           }
           x.fillStyle = col; x.fillRect(px, y, 7, 7);
@@ -2683,17 +2687,17 @@ pc.addEventListener('click', e => {
       x.globalAlpha = .7; x.fillStyle = '#d42a00'; x.fillRect(0, FY + (SL - 1) * CS - 1, W, 1); x.globalAlpha = 1;
       if (ph === 'sweep') { const lx = Math.round(W / 2 + (sweepK - camX) * CS); x.fillStyle = 'rgba(255,60,0,.22)'; x.fillRect(lx - 5, FY, 10, SL * CS); x.fillStyle = '#ff6a3d'; x.fillRect(lx - 1, FY, 2, SL * CS); x.fillRect(lx - 4, FY - 3, 8, 2); }
       pt.forEach(p => { x.globalAlpha = Math.min(1, p.l * 2.5); x.fillStyle = p.c; x.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); }); x.globalAlpha = 1;
-      x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#050505'; x.fillRect(0, 0, W, 26);
-      x.font = "700 8px 'Space Mono', monospace"; x.textAlign = 'left'; x.fillStyle = '#f0ebe0'; const sa = ga + (pk === 'Alive' ? bo : 0), sd = gd + (pk === 'Dead' ? bo : 0); x.fillText('ALIVE ' + sa, 8, 10);
-      x.textAlign = 'right'; x.fillStyle = '#ff4a1a'; x.fillText('DEAD ' + sd, W - 8, 10); x.textAlign = 'center'; x.fillStyle = '#777'; x.fillText('ROW ' + bot, W / 2, 10);
+      x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, 26); x.fillStyle = '#0d0d0d'; x.fillRect(0, 25, W, 1);
+      x.font = "700 8px 'Space Mono', monospace"; x.textAlign = 'left'; x.fillStyle = '#0d0d0d'; const sa = ga + (pk === 'Alive' ? bo : 0), sd = gd + (pk === 'Dead' ? bo : 0); x.fillText('■ ALIVE ' + sa, 8, 10);
+      x.textAlign = 'right'; x.fillStyle = '#0d0d0d'; x.fillText('□ DEAD ' + sd, W - 8, 10); x.textAlign = 'center'; x.fillStyle = '#777'; x.fillText('ROW ' + bot, W / 2, 10);
       const tot = sa + sd, bw = W - 16, wa = Math.round(bw * (tot ? sa / tot : .5));
-      x.fillStyle = '#d42a00'; x.fillRect(8, 14, bw, 8); x.fillStyle = '#f0ebe0'; x.fillRect(8, 14, wa, 8); x.strokeStyle = '#666'; x.lineWidth = 1; x.strokeRect(7.5, 13.5, bw + 1, 9);
+      x.fillStyle = '#f5f2ec'; x.fillRect(8, 14, bw, 8); x.fillStyle = '#0d0d0d'; x.fillRect(8, 14, wa, 8); x.strokeStyle = '#0d0d0d'; x.lineWidth = 1; x.strokeRect(7.5, 13.5, bw + 1, 9);
       if (ph === 'sweep' && pk) { const q = (tsms % BEAT) / BEAT, rr = 6 + 20 * (1 - q); x.fillStyle = 'rgba(0,0,0,.82)'; x.fillRect(2, H - 48, 132, 46); x.lineWidth = 1; x.strokeStyle = '#777'; x.beginPath(); x.arc(28, H - 25, 6, 0, 7); x.stroke(); x.strokeStyle = '#ff6a3d'; x.lineWidth = 2; x.beginPath(); x.arc(28, H - 25, rr, 0, 7); x.stroke(); x.lineWidth = 1; x.textAlign = 'left'; x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('TAP ON THE BEAT!', 52, H - 33); x.fillStyle = '#fff'; x.fillText('BOOST +' + bo, 52, H - 21); if (fbT > 0) { x.fillStyle = fbCol; x.fillText(fbTxt, 52, H - 9); } }
       if (ph === 'pick') { x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(0, H / 2 - 28, W, 58); big('PICK YOUR SIDE', '#f0ebe0', 17, H / 2 - 4); x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('THEN TAP ON THE BEAT TO BOOST IT', W / 2, H / 2 + 18); }
       if (ph === 'intro') { if (t < .9) big('READY?', '#f0ebe0', 20, H / 2 + 14); else big('FIGHT!', '#ff4a1a', 26, H / 2 + 14); }
       if (ph === 'end') {
         const cx = chaosOf(f); x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, H / 2 - 22, W, 52);
-        const fv = fin(), my = pk ? (fv.w === pk ? 'YOU WIN!' : fv.w === 'Draw' ? 'DRAW' : 'YOU LOSE') : (f.winner === 'Draw' ? 'DRAW' : f.winner.toUpperCase() + ' WINS!'); big(my, pk ? (fv.w === pk ? '#6bff8a' : '#ff4a1a') : (f.winner === 'Dead' ? '#ff4a1a' : '#f0ebe0'), 18, H / 2 + 2);
+        const fv = fin(), my = pk ? (fv.w === pk ? 'YOU WIN!' : fv.w === 'Draw' ? 'DRAW' : 'YOU LOSE') : (f.winner === 'Draw' ? 'DRAW' : f.winner.toUpperCase() + ' WINS!'); big(my, pk ? (fv.w === pk ? '#6bff8a' : '#ff4a1a') : '#f0ebe0', 18, H / 2 + 2);
         x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText(pk ? 'BOOST +' + bo + ' · BEST COMBO x' + bc + ' · OFFICIAL: ' + f.winner.toUpperCase() : 'CHAOS ' + cx + '% · ' + chaosLbl(cx), W / 2, H / 2 + 20);
       }
       if (flash > .02) { x.fillStyle = 'rgba(255,255,255,' + (flash * .6).toFixed(2) + ')'; x.fillRect(0, 0, W, H); }
@@ -2724,7 +2728,7 @@ pc.addEventListener('click', e => {
     bs.onclick = () => { sfxInit(); if (!snd) snd = true; else if (live()) snd = false; try { localStorage.setItem('r30_war_snd', snd ? '1' : '0'); } catch (e) {} };
     br.onclick = () => { sfxInit(); start(); };
     bk.onclick = () => { if (ph === 'pick') { ph = 'intro'; t = 0; } else if (ph === 'intro' || ph === 'sweep') finish(); else if (ph === 'end') { ph = 'evolve'; t = 0; } };
-    wrap.onpointerdown = e => { sfxInit(); if (ph === 'pick') { const b = cv.getBoundingClientRect(); choose(e.clientX - b.left < b.width / 2 ? 'Alive' : 'Dead'); } else tap(); };
+    wrap.onpointerdown = e => { if (e.target.closest && e.target.closest('.wr-pick')) return; sfxInit(); if (ph === 'pick') { const b = cv.getBoundingClientRect(); choose(e.clientX - b.left < b.width / 2 ? 'Alive' : 'Dead'); } else tap(); };
     start(); arenaRaf = requestAnimationFrame(frame);
   }
   function render() {
@@ -2732,14 +2736,14 @@ pc.addEventListener('click', e => {
     body.appendChild($('div', 'wr-kicker', '⚔ BATTLE #' + f.id));
     body.appendChild($('h2', 'wr-h', d.headline));
     body.appendChild($('div', 'wr-sub', `Round ${f.row} → ${f.row + 1} · Rule 30 plays the battle, an AI tells the story`));
-    const hw = $('div', 'wr-how'); hw.innerHTML = '<b>HOW TO PLAY</b><br>1. Back ALIVE or DEAD.<br>2. A scanner crosses the row: <span class="hb">⬜ cell born = +1 ALIVE</span> <span class="hd">🟥 cell dies = +1 DEAD</span><br>3. TAP (or SPACE) when the red ring hits the circle: each hit adds boost points to YOUR side. Combos pay more, bad taps cost you. You can flip the result: win the battle and build a streak!'; body.appendChild(hw);
+    const hw = $('div', 'wr-how'); hw.innerHTML = '<b>HOW TO PLAY</b><br>1. Back ALIVE or DEAD.<br>2. A scanner crosses the row: <span class="hb">■ cell born = +1 ALIVE</span> <span class="hd">□ cell dies = +1 DEAD</span><br>3. TAP (or SPACE) when the red ring hits the circle: each hit adds boost points to YOUR side. Combos pay more, bad taps cost you. You can flip the result: win the battle and build a streak!'; body.appendChild(hw);
     arena(body, f);
     body.appendChild($('div', 'wr-sec', 'Army size (cells on the row)'));
     const tot = f.alive + f.dead, bars = $('div', 'wr-bars');
     bars.appendChild(bar('ALIVE', f.alive, tot, 'a')); bars.appendChild(bar('DEAD', f.dead, tot, 'd')); body.appendChild(bars);
     const ch0 = chaosOf(f), cx = $('div', 'wr-chaos'); cx.appendChild($('span', null, 'CHAOS INDEX')); cx.appendChild($('b', null, ch0 + '% · ' + chaosLbl(ch0))); body.appendChild(cx);
     const ter = $('div', 'wr-ter'); ter.appendChild($('div', null, 'Final score (cells gained during the fight)'));
-    const tl = $('div', 'wr-terrow'); tl.appendChild($('span', 'a', `ALIVE ${f.toAlive} pts`)); tl.appendChild($('span', 'd', `DEAD ${f.toDead} pts`)); ter.appendChild(tl); body.appendChild(ter);
+    const tl = $('div', 'wr-terrow'); tl.appendChild($('span', 'a', `■ ALIVE ${f.toAlive} pts`)); tl.appendChild($('span', 'd', `□ DEAD ${f.toDead} pts`)); ter.appendChild(tl); body.appendChild(ter);
     body.appendChild($('div', 'wr-win ' + (f.winner === 'Draw' ? 'dr' : f.winner === 'Alive' ? 'a' : 'd'), winTxt(f)));
     d.paragraphs.forEach(p => body.appendChild($('p', 'wr-p', p)));
     (d.quotes || []).forEach(q => { const e = $('div', 'wr-q'); e.appendChild($('b', null, q.name)); e.appendChild(document.createTextNode(' “' + q.text + '”')); body.appendChild(e); });
@@ -2778,18 +2782,18 @@ pc.addEventListener('click', e => {
     x.fillStyle = '#f0ebe0'; x.font = `700 44px ${FONT}`; const hl = wrapT(x, data.headline, W - 112).slice(0, 2); hl.forEach((l, i) => x.fillText(l, 56, 136 + i * 54));
     let y = 136 + hl.length * 54 + 14; x.fillStyle = '#888'; x.font = `20px ${FONT}`; x.fillText(`Front line: row ${f.row} → row ${f.row + 1}`, 56, y); y += 46;
     const tot = f.alive + f.dead, bw = W - 112 - 190;
-    [['ALIVE', f.alive, '#f0ebe0'], ['DEAD', f.dead, '#d42a00']].forEach(([lb, n, col], i) => {
+    [['ALIVE', f.alive, '#0d0d0d'], ['DEAD', f.dead, '#f5f2ec']].forEach(([lb, n, col], i) => {
       const by = y + i * 56; x.fillStyle = '#bbb'; x.font = `700 22px ${FONT}`; x.fillText(lb, 56, by + 24);
-      x.fillStyle = '#1a1a1a'; x.fillRect(170, by, bw, 32); x.fillStyle = col; x.fillRect(170, by, Math.max(4, bw * n / tot), 32);
+      x.fillStyle = '#1a1a1a'; x.fillRect(170, by, bw, 32); x.fillStyle = col; x.fillRect(170, by, Math.max(4, bw * n / tot), 32); x.strokeStyle = '#f5f2ec'; x.lineWidth = 2; x.strokeRect(170, by, Math.max(4, bw * n / tot), 32);
       x.fillStyle = '#f0ebe0'; x.font = `700 22px ${FONT}`; x.textAlign = 'right'; x.fillText(String(n), W - 56, by + 25); x.textAlign = 'left';
     });
-    y += 150; x.font = `700 40px ${FONT}`; x.fillStyle = f.winner === 'Dead' ? '#d42a00' : '#f0ebe0';
+    y += 150; x.font = `700 40px ${FONT}`; x.fillStyle = '#f0ebe0';
     x.fillText(winTxt(f), 56, y);
     x.fillStyle = '#999'; x.font = `20px ${FONT}`; x.fillText(`Ground won in the next generation: Alive +${f.toAlive} · Dead +${f.toDead}`, 56, y + 40);
     const cc = chaosOf(f); x.fillStyle = '#e6c65c'; x.font = `700 20px ${FONT}`; x.fillText(`CHAOS INDEX ${cc}% · ${chaosLbl(cc)}`, 56, y + 76);
     const names = side => f.champions.filter(c => c.side === side).map(c => c.name + (c.challenger ? ' ⚔' : '')).join(' · ');
     x.fillStyle = '#f0ebe0'; x.font = `20px ${FONT}`; x.fillText('Champions   Alive: ' + names('Alive'), 56, y + 120);
-    x.fillStyle = '#d42a00'; x.fillText('                      Dead:  ' + names('Dead'), 56, y + 148);
+    x.fillStyle = '#f0ebe0'; x.fillText('                      Dead:  ' + names('Dead'), 56, y + 148);
     x.fillStyle = '#777'; x.font = `18px ${FONT}`; x.fillText('Numbers from Rule 30 · story by an AI · replay it: ruloshi.github.io/r30/#battle=' + f.id, 56, H - 34);
     return cv;
   }
