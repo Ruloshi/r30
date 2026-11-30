@@ -750,6 +750,13 @@ body.light-theme .rt-cell.off { background: #ddd; }
 @media (max-width: 800px) and (min-width: 701px) {
   .tx-cols, #tx-list li:not(.tx-msg) { grid-template-columns: minmax(120px, 1.3fr) 80px 76px 120px minmax(134px, 1fr) 40px; }
 }
+
+/*MINE-CSS*/
+#mine-box{display:none;margin:-.2rem auto 1rem;text-align:center}
+#mine-box.on{display:block}
+#mine-cv{width:176px;height:88px;image-rendering:pixelated;display:block;margin:0 auto}
+#mine-box small{display:block;font-size:.55rem;letter-spacing:.12em;color:#3ddc84;margin-top:.3rem;text-transform:uppercase}
+html.lt #mine-box small{color:#118a45}
 </style>
 <!-- ethers: the copy stored next to this page is used first (ethers.umd.min.js, version 6.7.0); the CDN is only a fallback -->
 <script src="ethers.umd.min.js"></script>
@@ -945,10 +952,10 @@ html.wr-open { overflow: hidden; }
 .wr-chips button.on { background: #d42a00; border-color: #d42a00; color: #fff; }
 .wr-feed { display: grid; gap: .1rem; }
 .wr-fi { padding: .55rem 0; border-top: 1px solid #1c1c1c; }
-.wr-fi a { color: #f0ebe0; font-size: .72rem; line-height: 1.45; text-decoration: none; font-weight: 700; }
+.wr-fi a { color: #fff; font-size: .86rem; line-height: 1.5; text-decoration: none; font-weight: 700; }
 .wr-fi a:hover { color: #ff6a3d; text-decoration: underline; }
-.wr-fm { margin-top: .25rem; font-size: .54rem; color: #888; }
-.wr-ft { display: inline-block; padding: .05rem .35rem; border: 1px solid #444; color: #bbb; letter-spacing: .06em; margin-right: .2rem; }
+.wr-fm { margin-top: .3rem; font-size: .66rem; color: #b0b0b0; }
+.wr-ft { display: inline-block; font-weight: 700; padding: .05rem .35rem; border: 1px solid #444; color: #bbb; letter-spacing: .06em; margin-right: .2rem; }
 .wr-ft.t-ransomware, .wr-ft.t-breach, .wr-ft.t-ddos, .wr-ft.t-attack { border-color: #d42a00; color: #ff6a3d; }
 .wr-ft.t-vulnerability, .wr-ft.t-malware, .wr-ft.t-phishing, .wr-ft.t-outage { border-color: #e6c65c; color: #e6c65c; }
 .wr-entry button.alt { background: transparent; border: 1px solid #d42a00; color: #f0ebe0; box-shadow: none; }
@@ -957,16 +964,16 @@ html.wr-open { overflow: hidden; }
 #news-ticker { display: flex; align-items: stretch; border-top: 1px solid #222; border-bottom: 1px solid #222; background: #0b0b0b; overflow: hidden; margin-bottom: 1rem; font-family: 'Space Mono', monospace; }
 #news-ticker[hidden] { display: none; }
 #news-ticker:not([hidden]) + .pyr-head { border-top: 0; padding-top: 0; }
-#nt-label { flex: none; background: #d42a00; color: #fff; border: 0; font: 700 .58rem 'Space Mono', monospace; letter-spacing: .1em; padding: .6rem .8rem; cursor: pointer; white-space: nowrap; }
+#nt-label { flex: none; background: #d42a00; color: #fff; border: 0; font: 700 .68rem 'Space Mono', monospace; letter-spacing: .1em; padding: .8rem 1rem; cursor: pointer; white-space: nowrap; }
 #nt-view { flex: 1; overflow: hidden !important; scrollbar-width: none; position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
-#nt-track { display: flex; width: max-content; animation: nt-scroll var(--nt-dur, 120s) linear infinite; }
+#nt-track { display: flex; width: max-content; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; animation: nt-scroll var(--nt-dur, 120s) linear infinite; }
 #news-ticker:hover #nt-track, #news-ticker:active #nt-track { animation-play-state: paused; }
 .nt-set { display: flex; flex: none; align-items: center; }
-.nt-i { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem; font-size: .66rem; color: #ddd; text-decoration: none; white-space: nowrap; }
+.nt-i { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.4rem; font-size: .84rem; font-weight: 700; letter-spacing: .01em; color: #fff; text-decoration: none; white-space: nowrap; }
 .nt-i:hover { color: #ff6a3d; }
-.nt-i .wr-ft { margin: 0; font-size: .52rem; }
-.nt-m { color: #777; font-size: .58rem; }
-.nt-sep { color: #d42a00; font-size: .7rem; }
+.nt-i .wr-ft { margin: 0; font-size: .62rem; font-weight: 700; padding: .12rem .45rem; background: rgba(255,255,255,.06); }
+.nt-m { color: #a8a8a8; font-weight: 400; font-size: .68rem; }
+.nt-sep { color: #d42a00; font-size: .9rem; }
 @keyframes nt-scroll { to { transform: translateX(-50%); } }
 .wr-how { margin: .5rem 0; padding: .55rem .7rem; border: 1px dashed #555; font-size: .62rem; line-height: 1.7; color: #ccc; }
 .wr-how b { color: #e6c65c; letter-spacing: .1em; } .wr-how .hb { color: #f5f2ec; background: #0d0d0d; border: 1px solid #f5f2ec; padding: 0 .3rem; } .wr-how .hd { color: #0d0d0d; background: #f5f2ec; padding: 0 .3rem; }
@@ -1530,9 +1537,10 @@ html.lt .wr-ft.t-ransomware,html.lt .wr-ft.t-breach,html.lt .wr-ft.t-ddos,html.l
 html.lt .wr-ft.t-vulnerability,html.lt .wr-ft.t-malware,html.lt .wr-ft.t-phishing,html.lt .wr-ft.t-outage{color:#8d7216}
 html.lt .wr-entry button.alt{color:#171716}
 html.lt #news-ticker{border-top:1px solid #dddad5;border-bottom:1px solid #dddad5;background:#f4f1eb}
-html.lt .nt-i{color:#222221}
+html.lt .nt-i{color:#111110}
+html.lt .nt-i .wr-ft{background:rgba(0,0,0,.04)}
 html.lt .nt-i:hover{color:#a32600}
-html.lt .nt-m{color:#888683}
+html.lt .nt-m{color:#5f5d59}
 html.lt .ac-mintbtn{box-shadow:0 2px 0 #a52800}
 html.lt .rng-header h3{color:#171716}
 html.lt .rng-sub{color:#666562}
@@ -1721,7 +1729,7 @@ html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
       This is what the Pyramid lets you hold: each agent, Alive or Dead, is one small step of that chaos, a local state whose meaning only emerges from the whole.
     </p>
     <p class="lead">
-      Each cell of the Rule 30 Pyramid is a unique AI Agent — <strong>Alive (1)</strong> or <strong>Dead (0)</strong> — whose state is determined by its neighbors, generated by Rule 30's mathematical chaos, and immutably recorded in a smart contract on Ethereum. Mint an AI Agent - Alive or Dead - on Rule 30 Pyramid and automatically receive <strong>3,000 Rule 30</strong> tokens ($R30), tradable on the market once the pyramid is fully minted. Agents talk back: <strong>click any minted agent to chat with it</strong>, hear it answer out loud, and call its neighbours into the conversation. <strong>Launch a battle of chaos</strong> between Alive and Dead agents, played by Rule 30, and follow real cyberattacks in the live <strong>cyber feed</strong>. Visitors get 3 free messages and 3 free battles; agent owners play without limits.
+      Each cell of the Rule 30 Pyramid is a unique AI Agent — <strong>Alive (1)</strong> or <strong>Dead (0)</strong> — whose state is determined by its neighbors, generated by Rule 30's mathematical chaos, and immutably recorded in a smart contract on Ethereum. Mint an AI Agent - Alive or Dead - on Rule 30 Pyramid and automatically receive <strong>3,000 Rule 30</strong> tokens ($R30), tradable on the market once the pyramid is fully minted. And an agent is not silent: <strong>click any minted cell and talk to it</strong>. It answers out loud if you wish, in five languages, knows the project live, and can call its neighbours into the conversation. <strong>Launch a battle of chaos</strong> between Alive and Dead cells, played by Rule 30 and told by an AI, and follow the real attacks making headlines in the live <strong>cyber feed</strong>. Visitors get 3 free messages and 3 free battles; whoever mints an agent plays without limits.
     </p>
     <div class="stats">
       <div class="stat"><div class="stat-l">Agents Minted</div><div class="stat-v r" id="s-minted">0</div></div>
@@ -2018,6 +2026,7 @@ html.lt .ac-tri i.d { background: #ffffff; border-color: #8f8a7e; }
     </div>
     <div class="reward" id="modal-reward">3,000 <small>$R30</small></div>
     <div style="font-size:.6rem;color:#666;margin-top:-1rem;margin-bottom:1rem;" id="modal-cost"></div>
+    <div id="mine-box" aria-hidden="true"><canvas id="mine-cv" width="88" height="44"></canvas><small id="mine-txt">Mining your agent…</small></div>
     <div class="btns">
       <button class="btn-p" id="btn-mint" onclick="executeMint()">Mint on Ethereum</button>
       <button class="btn-s" id="btn-cancel" onclick="closeModal()">Cancel</button>
@@ -2910,7 +2919,44 @@ pc.addEventListener('click', e => {
 
 // ── MODAL ─────────────────────────────────
 // Put the mint window back in its initial state (after a previous successful mint)
+
+// ── MINT ANIMATION: green mountain + pickaxe (visible only while the tx is pending) ──
+let mineRAF = 0;
+function mineStart() {
+  const box = document.getElementById('mine-box'), cv = document.getElementById('mine-cv');
+  if (!box || !cv) return;
+  box.classList.add('on');
+  if (mineRAF) return;
+  const x = cv.getContext('2d'); let t = 0, sparks = [];
+  const G = ['#0e5a30', '#1a9a52', '#3ddc84', '#9dffc4'];
+  const mtn = [[0,40],[10,30],[18,22],[26,26],[36,10],[44,4],[52,12],[60,20],[70,28],[78,34],[88,40]];
+  function peak(px){ let y=44; for(let i=0;i<mtn.length-1;i++){const[a,b]=mtn[i],[c,d]=mtn[i+1]; if(px>=a&&px<=c){y=b+(d-b)*(px-a)/(c-a);break;}} return y; }
+  function frame() {
+    t++; x.clearRect(0,0,88,44);
+    for (let px=0; px<88; px++) { const top=Math.round(peak(px));
+      for (let py=top; py<44; py++) { const d=py-top; x.fillStyle = d<2?G[3]:d<7?G[2]:d<16?G[1]:G[0]; x.fillRect(px,py,1,1); } }
+    // rock chips (little "ore" dots)
+    x.fillStyle='#9dffc4'; [[30,36],[50,30],[64,36],[40,38]].forEach(([a,b],i)=>{ if(((t>>3)+i)%4) x.fillRect(a,b,1,1); });
+    // pickaxe swings around a pivot, strikes the summit (44,4)
+    const ph=(t%36)/36;
+    const a = ph<.5 ? 0.3 + (ph/.5)*0.15 : ph<.62 ? 0.45 - ((ph-.5)/.12)*1.0 : ph<.82 ? -0.55 : -0.55 + ((ph-.82)/.18)*0.85;   // wind-up, strike, hold on the summit, return
+    const px0=66, py0=43, L=40;
+    const hx=px0+Math.sin(a)*L, hy=py0-Math.cos(a)*L;
+    x.strokeStyle='#c98a4b'; x.lineWidth=2; x.beginPath(); x.moveTo(px0,py0); x.lineTo(hx,hy); x.stroke();
+    const nx=Math.cos(a)*8, ny=Math.sin(a)*8;
+    x.strokeStyle='#e4e8ec'; x.lineWidth=2.4; x.beginPath(); x.moveTo(hx-nx,hy+ny); x.lineTo(hx+nx*.4,hy-ny*.4); x.stroke();
+    if (ph>=.62 && ph<.65) { for(let i=0;i<7;i++) sparks.push({x:hx-nx,y:hy+ny,vx:-Math.random()*1.4-.2,vy:-Math.random()*1.2,l:10}); }
+    sparks=sparks.filter(p=>p.l>0); sparks.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l--; x.fillStyle=p.l>5?'#fff36b':'#3ddc84'; x.fillRect(Math.round(p.x),Math.round(p.y),1,1);});
+    mineRAF = requestAnimationFrame(()=>setTimeout(frame,28));
+  }
+  frame();
+}
+function mineStop() {
+  const box = document.getElementById('mine-box'); if (box) box.classList.remove('on');
+  if (mineRAF) { cancelAnimationFrame(mineRAF); mineRAF = 0; }
+}
 function resetMintModal() {
+  mineStop();
   const oldNotice = document.getElementById('modal-notice');
   if (oldNotice) oldNotice.remove();
   const mintBtn = document.getElementById('btn-mint');
@@ -2964,7 +3010,7 @@ function openBatchModal(cells) {
 }
 
 function closeModal() {
-  document.getElementById('modal').classList.remove('open'); sel = null; pendingBatch = [];
+  mineStop(); document.getElementById('modal').classList.remove('open'); sel = null; pendingBatch = [];
 }
 
 // ── LAST CHECK BEFORE SENDING ─────────────────────────────
@@ -3053,6 +3099,7 @@ async function executeMint() {
   btn.disabled = true; btn.textContent = 'Checking agents...';
   if (!(await precheckBeforeMint())) return;
   btn.textContent = 'Minting on Ethereum...';
+  mineStart();
   try {
     let lastR, lastC;
     if (pendingBatch.length === 1) {
@@ -3077,13 +3124,14 @@ async function executeMint() {
       shareLink.href = `https://twitter.com/intent/tweet?text=${tweetText}&url=${tweetUrl}&hashtags=${hashtags}`;
       shareRow.style.display = 'block';
     }
+    mineStop();
     btn.textContent = 'Minted! ✓'; btn.classList.add('minted-ok');
     const cancelBtn = document.getElementById('btn-cancel');
     if (cancelBtn) cancelBtn.textContent = 'Close';
     // The window stays open (with the Share on X button) until the visitor closes it
     return;
-  } catch(e) { alert('Mint failed: ' + e.message); }
-  btn.disabled = false; btn.textContent = 'Mint on Ethereum';
+  } catch(e) { mineStop(); alert('Mint failed: ' + e.message); }
+  mineStop(); btn.disabled = false; btn.textContent = 'Mint on Ethereum';
   closeModal();
 }
 async function doMint(r, c) {
