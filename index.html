@@ -934,7 +934,7 @@ html.wr-open { overflow: hidden; }
 /* Arcade arena (battle) */
 .wr-arena { position: relative; margin: .2rem 0 .3rem; border: 2px solid #3a1a10; background: #000; box-shadow: 0 0 18px rgba(212,42,0,.25); }
 .wr-arena::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); box-shadow: inset 0 0 36px rgba(0,0,0,.75); }
-.wr-cv { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 68vh; margin: 0 auto; image-rendering: crisp-edges; image-rendering: pixelated; }
+.wr-cv { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 68vh; margin: 0 auto; image-rendering: auto; }
 .wr-atb { display: flex; gap: .4rem; flex-wrap: wrap; margin: .4rem 0 .9rem; }
 .wr-atb button { background: transparent; border: 1px solid #444; color: #bbb; font: 700 .54rem 'Space Mono', monospace; letter-spacing: .06em; padding: .3rem .5rem; cursor: pointer; }
 .wr-hint { margin-left: auto; align-self: center; font: 700 .54rem 'Space Mono', monospace; color: #e6c65c; letter-spacing: .05em; }
@@ -2609,12 +2609,12 @@ pc.addEventListener('click', e => {
     return { rows, off };
   }
   function arenaStop() { cancelAnimationFrame(arenaRaf); arenaRaf = 0; if (offKey) { offKey(); offKey = null; } }
-  function arena(body, f) {
+  function arena(body, f, onEnd) {
     arenaStop();
     const W = 256, H = 192, CS = 8, FY = 28, SL = 20, r = f.row, E = r + 1, MX = Math.min(99, E + 40), N = 2 * MX + 3;
     const R = r30rows(MX), rows = R.rows, off = R.off;
     const wrap = $('div', 'wr-arena'), cv = $('canvas', 'wr-cv'), tb = $('div', 'wr-atb');
-    cv.width = W; cv.height = H; wrap.appendChild(cv); body.appendChild(wrap);
+    const S = 4; cv.width = W * S; cv.height = H * S; wrap.appendChild(cv); body.appendChild(wrap);
     const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '■ ALIVE'), pd = $('button', 'd', '□ DEAD');
     [pa, pd].forEach(b => { b.type = 'button'; pb.appendChild(b); }); wrap.appendChild(pb); body.appendChild(tb); body.appendChild(rs);
     const bs = $('button'), br = $('button', null, '↻ REPLAY'), bk = $('button', null, '⏭ SKIP');
@@ -2633,7 +2633,7 @@ pc.addEventListener('click', e => {
     }
     function finish() {
       for (let k = lastK + 1; k <= E; k++) age[k + off] = 9;
-      lastK = E; ga = f.toAlive; gd = f.toDead; ph = 'end'; t = 0; flash = still ? 0 : 1; shake = still ? 0 : 5; sfx.win(f.winner); result();
+      lastK = E; ga = f.toAlive; gd = f.toDead; ph = 'end'; t = 0; flash = still ? 0 : 1; shake = still ? 0 : 5; sfx.win(f.winner); result(); if (onEnd) onEnd();
     }
     function update(dt) {
       t += dt; fbT -= dt; shake *= .88; flash *= .9; let tgt = 0;
@@ -2667,7 +2667,7 @@ pc.addEventListener('click', e => {
     }
     function big(txt, col, sz, y) { x.font = `700 ${sz}px 'Space Mono', monospace`; x.textAlign = 'center'; x.fillStyle = '#000'; x.fillText(txt, W / 2 + 2, y + 2); x.fillStyle = col; x.fillText(txt, W / 2, y); }
     function draw() {
-      x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, H);
+      x.setTransform(S, 0, 0, S, 0, 0); x.globalAlpha = 1; x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, H);
       x.translate(Math.round((Math.random() - .5) * shake), Math.round((Math.random() - .5) * shake));
       const k0 = Math.floor(camX - W / 2 / CS) - 1, k1 = Math.ceil(camX + W / 2 / CS) + 1, sweeping = ph === 'intro' || ph === 'sweep' || ph === 'pick';
       for (let s = 0; s < SL; s++) {
@@ -2688,7 +2688,7 @@ pc.addEventListener('click', e => {
       x.globalAlpha = .7; x.fillStyle = '#d42a00'; x.fillRect(0, FY + (SL - 1) * CS - 1, W, 1); x.globalAlpha = 1;
       if (ph === 'sweep') { const lx = Math.round(W / 2 + (sweepK - camX) * CS); x.fillStyle = 'rgba(255,60,0,.22)'; x.fillRect(lx - 5, FY, 10, SL * CS); x.fillStyle = '#ff6a3d'; x.fillRect(lx - 1, FY, 2, SL * CS); x.fillRect(lx - 4, FY - 3, 8, 2); }
       pt.forEach(p => { x.globalAlpha = Math.min(1, p.l * 2.5); x.fillStyle = p.c; x.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); }); x.globalAlpha = 1;
-      x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, 26); x.fillStyle = '#0d0d0d'; x.fillRect(0, 25, W, 1);
+      x.setTransform(S, 0, 0, S, 0, 0); x.fillStyle = '#f5f2ec'; x.fillRect(0, 0, W, 26); x.fillStyle = '#0d0d0d'; x.fillRect(0, 25, W, 1);
       x.font = "700 8px 'Space Mono', monospace"; x.textAlign = 'left'; x.fillStyle = '#0d0d0d'; const sa = ga + (pk === 'Alive' ? bo : 0), sd = gd + (pk === 'Dead' ? bo : 0); x.fillText('■ ALIVE ' + sa, 8, 10);
       x.textAlign = 'right'; x.fillStyle = '#0d0d0d'; x.fillText('□ DEAD ' + sd, W - 8, 10); x.textAlign = 'center'; x.fillStyle = '#777'; x.fillText('ROW ' + bot, W / 2, 10);
       const tot = sa + sd, bw = W - 16, wa = Math.round(bw * (tot ? sa / tot : .5));
@@ -2741,19 +2741,17 @@ pc.addEventListener('click', e => {
   }
   function render() {
     const body = root.querySelector('#wr-body'), d = data, f = d.facts; body.innerHTML = '';
-    arena(body, f);
-    body.appendChild($('div', 'wr-sec', '⚔ Battle #' + f.id + ' · round ' + f.row + ' → ' + (f.row + 1)));
-    body.appendChild($('h2', 'wr-h', d.headline));
-    body.appendChild($('div', 'wr-sec', 'Army size (cells on the row)'));
+    const rp = $('div', 'wr-rep'); rp.style.display = 'none'; arena(body, f, () => { rp.style.display = ''; }); body.appendChild(rp);
+    rp.appendChild($('div', 'wr-sec', 'Army size (cells on the row)'));
     const tot = f.alive + f.dead, bars = $('div', 'wr-bars');
-    bars.appendChild(bar('ALIVE', f.alive, tot, 'a')); bars.appendChild(bar('DEAD', f.dead, tot, 'd')); body.appendChild(bars);
-    const ch0 = chaosOf(f), cx = $('div', 'wr-chaos'); cx.appendChild($('span', null, 'CHAOS INDEX')); cx.appendChild($('b', null, ch0 + '% · ' + chaosLbl(ch0))); body.appendChild(cx);
+    bars.appendChild(bar('ALIVE', f.alive, tot, 'a')); bars.appendChild(bar('DEAD', f.dead, tot, 'd')); rp.appendChild(bars);
+    const ch0 = chaosOf(f), cx = $('div', 'wr-chaos'); cx.appendChild($('span', null, 'CHAOS INDEX')); cx.appendChild($('b', null, ch0 + '% · ' + chaosLbl(ch0))); rp.appendChild(cx);
     const ter = $('div', 'wr-ter'); ter.appendChild($('div', null, 'Final score (cells gained during the fight)'));
-    const tl = $('div', 'wr-terrow'); tl.appendChild($('span', 'a', `■ ALIVE ${f.toAlive} pts`)); tl.appendChild($('span', 'd', `□ DEAD ${f.toDead} pts`)); ter.appendChild(tl); body.appendChild(ter);
-    body.appendChild($('div', 'wr-win ' + (f.winner === 'Draw' ? 'dr' : f.winner === 'Alive' ? 'a' : 'd'), winTxt(f)));
-    d.paragraphs.forEach(p => body.appendChild($('p', 'wr-p', p)));
-    (d.quotes || []).forEach(q => { const e = $('div', 'wr-q'); e.appendChild($('b', null, q.name)); e.appendChild(document.createTextNode(' “' + q.text + '”')); body.appendChild(e); });
-    body.appendChild($('div', 'wr-sec', 'Champions'));
+    const tl = $('div', 'wr-terrow'); tl.appendChild($('span', 'a', `■ ALIVE ${f.toAlive} pts`)); tl.appendChild($('span', 'd', `□ DEAD ${f.toDead} pts`)); ter.appendChild(tl); rp.appendChild(ter);
+    rp.appendChild($('div', 'wr-win ' + (f.winner === 'Draw' ? 'dr' : f.winner === 'Alive' ? 'a' : 'd'), winTxt(f)));
+    d.paragraphs.forEach(p => rp.appendChild($('p', 'wr-p', p)));
+    (d.quotes || []).forEach(q => { const e = $('div', 'wr-q'); e.appendChild($('b', null, q.name)); e.appendChild(document.createTextNode(' “' + q.text + '”')); rp.appendChild(e); });
+    rp.appendChild($('div', 'wr-sec', 'Champions'));
     const cg = $('div', 'wr-champs');
     f.champions.forEach(ch => {
       const c = $('div', 'wr-champ ' + (ch.side === 'Alive' ? 'a' : 'd')), mint = isMinted(ch.r, ch.c), mine = isMine(ch.r, ch.c);
@@ -2762,18 +2760,18 @@ pc.addEventListener('click', e => {
       if (mint) { const b = $('button', null, '💬 Talk'); b.type = 'button'; b.onclick = () => { closeWar(); if (window.openAgentChat) window.openAgentChat(ch.r, ch.c); }; c.appendChild(b); }
       cg.appendChild(c);
     });
-    body.appendChild(cg);
+    rp.appendChild(cg);
     const h = getHist();
     if (h.length > 1) {
-      body.appendChild($('div', 'wr-sec', 'Your recent battles'));
-      const hl = $('div', 'wr-hist'); h.forEach(x => { const r = $('button', 'wr-hr ' + (x.winner === 'Alive' ? 'a' : x.winner === 'Dead' ? 'd' : 'dr'), `#${x.id} · row ${x.row} · ${x.winner === 'Draw' ? 'draw' : x.winner + ' +' + Math.abs(x.net)}`); r.type = 'button'; r.onclick = () => launch({ id: x.id }); hl.appendChild(r); }); body.appendChild(hl);
+      rp.appendChild($('div', 'wr-sec', 'Your recent battles'));
+      const hl = $('div', 'wr-hist'); h.forEach(x => { const r = $('button', 'wr-hr ' + (x.winner === 'Alive' ? 'a' : x.winner === 'Dead' ? 'd' : 'dr'), `#${x.id} · row ${x.row} · ${x.winner === 'Draw' ? 'draw' : x.winner + ' +' + Math.abs(x.net)}`); r.type = 'button'; r.onclick = () => launch({ id: x.id }); hl.appendChild(r); }); rp.appendChild(hl);
     }
     const bt = $('div', 'wr-btns');
     const nb = $('button', null, '⚔ New battle'); nb.type = 'button'; nb.onclick = () => launch({ fresh: true }); bt.appendChild(nb);
     if (isOwner()) { const fb = $('button', null, '🛡 Fight with my agent'); fb.type = 'button'; fb.onclick = () => launch({ fresh: true, mine: true }); bt.appendChild(fb); }
     const sb = $('button', null, '📤 Share'); sb.type = 'button'; sb.onclick = share; bt.appendChild(sb);
     const cb = $('button', null, 'Close'); cb.type = 'button'; cb.onclick = closeWar; bt.appendChild(cb); body.appendChild(bt);
-    body.appendChild($('div', 'wr-note', 'Chaos index = share of cells that changed state in one generation. A fictional spectacle: the numbers come from Rule 30 and are identical for everyone who replays this battle; the story is written by an AI. No tokens are at stake.' + (isOwner() ? '' : ' Visitors get ' + FREE_BATTLES + ' free battles; owners launch unlimited ones.')));
+    rp.appendChild($('div', 'wr-note', 'Chaos index = share of cells that changed state in one generation. A fictional spectacle: the numbers come from Rule 30 and are identical for everyone who replays this battle; the story is written by an AI. No tokens are at stake.' + (isOwner() ? '' : ' Visitors get ' + FREE_BATTLES + ' free battles; owners launch unlimited ones.')));
   }
   function wrapT(x, text, maxW) {
     const out = []; let line = '';
