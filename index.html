@@ -973,6 +973,7 @@ html.wr-open { overflow: hidden; }
 .wr-pick button { flex: 1; padding: .8rem .4rem; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .06em; cursor: pointer; border: 2px solid #f0ebe0; background: #f0ebe0; color: #000; }
 .wr-pick button.d { background: #d42a00; border-color: #d42a00; color: #fff; } .wr-pick button:active { transform: translateY(2px); }
 .wr-res { margin: .2rem 0 .6rem; font: 700 .72rem 'Space Mono', monospace; letter-spacing: .05em; text-align: center; } .wr-res.ok { color: #6bff8a; } .wr-res.ko { color: #ff6a3d; }
+.wr-arena { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 /*WRCSS-END*/
 .ac-mintbtn { display: block; margin: .5rem auto 0; background: #d42a00; border: 0; color: #fff; padding: .45rem .9rem; font-weight: 700; letter-spacing: .08em; font-size: .62rem; cursor: pointer; box-shadow: 0 2px 0 #7a1500; font-family: inherit; }
 .agent-chip .ac-talk { margin-left: .35rem; opacity: .8; }
@@ -2609,20 +2610,20 @@ pc.addEventListener('click', e => {
     const R = r30rows(MX), rows = R.rows, off = R.off;
     const wrap = $('div', 'wr-arena'), cv = $('canvas', 'wr-cv'), tb = $('div', 'wr-atb');
     cv.width = W; cv.height = H; wrap.appendChild(cv); body.appendChild(wrap);
-    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '⬜ ALIVE WINS'), pd = $('button', 'd', '🟥 DEAD WINS');
+    const pb = $('div', 'wr-pick'), rs = $('div', 'wr-res'), pa = $('button', 'a', '⬜ BACK ALIVE'), pd = $('button', 'd', '🟥 BACK DEAD');
     [pa, pd].forEach(b => { b.type = 'button'; pb.appendChild(b); }); body.appendChild(pb); body.appendChild(tb); body.appendChild(rs);
     const bs = $('button'), br = $('button', null, '↻ REPLAY'), bk = $('button', null, '⏭ SKIP');
     [bs, br, bk].forEach(b => { b.type = 'button'; tb.appendChild(b); });
     const x = cv.getContext('2d'), still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    const dur = Math.min(9, Math.max(4.5, (2 * E + 1) / 20)), stepMs = 60000 / ((100 + chaosOf(f) * 1.2) * 2), BASS = [55, 55, 82, 55, 73, 55, 82, 98];
-    let ph, t, bot, ga, gd, pt, shake, flash, camX, acc, si, lastK, tkA, sB, sD, rd, go, age, kd, sweepK, last = 0, pk = null;
+    const dur = Math.min(9, Math.max(4.5, (2 * E + 1) / 20)), stepMs = 60000 / ((100 + chaosOf(f) * 1.2) * 2), BASS = [55, 55, 82, 55, 73, 55, 82, 98]; const BEAT = stepMs * 4;
+    let ph, t, bot, ga, gd, pt, shake, flash, camX, acc, si, lastK, tkA, sB, sD, rd, go, age, kd, sweepK, last = 0, pk = null, bo = 0, cmb = 0, bc = 0, tsms = 0, cl = 0, mb = 0, fbT = 0, fbTxt = '', fbCol = '#fff', lbi = -1;
     const val = (row, k) => (k < -row || k > row ? 0 : rows[row][k + off]);
     const spawn = (k, kind, n) => {
       const px = W / 2 + (k - camX) * CS, py = FY + (SL - 1) * CS + 4; if (px < -8 || px > W + 8 || pt.length > 500) return;
       for (let i = 0; i < n; i++) pt.push({ x: px, y: py, vx: (Math.random() - .5) * 70, vy: -(20 + Math.random() * 90), l: .45 + Math.random() * .5, c: kind ? ['#ff3b00', '#ff9d00', '#ffe066', '#fff'][i & 3] : ['#f0ebe0', '#fff', '#9fe8ff'][i % 3] });
     };
     function start(skip) {
-      ph = (skip || still) ? 'intro' : 'pick'; pk = null; rs.textContent = ''; rs.className = 'wr-res'; t = 0; bot = E; ga = gd = 0; pt = []; shake = flash = 0; camX = -Math.max(0, E - 15); acc = 0; si = 0; lastK = -E - 1; tkA = 0; sB = sD = 0; rd = go = 0; sweepK = -E - 1; last = 0;
+      ph = (skip || still) ? 'intro' : 'pick'; pk = null; bo = cmb = bc = tsms = fbT = cl = mb = 0; lbi = -1; rs.textContent = ''; rs.className = 'wr-res'; t = 0; bot = E; ga = gd = 0; pt = []; shake = flash = 0; camX = -Math.max(0, E - 15); acc = 0; si = 0; lastK = -E - 1; tkA = 0; sB = sD = 0; rd = go = 0; sweepK = -E - 1; last = 0;
       age = new Float32Array(N).fill(9); kd = new Uint8Array(N); if (still) finish();
     }
     function finish() {
@@ -2630,14 +2631,17 @@ pc.addEventListener('click', e => {
       lastK = E; ga = f.toAlive; gd = f.toDead; ph = 'end'; t = 0; flash = still ? 0 : 1; shake = still ? 0 : 5; sfx.win(f.winner); result();
     }
     function update(dt) {
-      t += dt; shake *= .88; flash *= .9; let tgt = 0;
+      t += dt; fbT -= dt; shake *= .88; flash *= .9; let tgt = 0;
       pt.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.l -= dt; }); pt = pt.filter(p => p.l > 0);
       for (let i = 0; i < N; i++) if (age[i] < 9) age[i] += dt;
       if (ph === 'pick') { tgt = -E; }
       else if (ph === 'intro') {
         if (!rd && t > .1) { rd = 1; sfx.ready(); } if (!go && t > .9) { go = 1; sfx.go(); } if (t > 1.5) { ph = 'sweep'; t = 0; } tgt = -E;
       } else if (ph === 'sweep') {
-        const p = Math.min(1, t / dur); sweepK = -E + p * (2 * E + 1) - .5; tgt = sweepK;
+        const p = Math.min(1, t / dur);
+        tsms += dt * 1000; const bi = Math.floor(tsms / BEAT); if (bi > lbi) { lbi = bi; if (live() && pk) tone(1200, .03, 'square', .05); }
+        while (mb + 1 <= (tsms - BEAT * .28) / BEAT) { mb++; if (pk && cl < mb) { cmb = 0; fbTxt = 'MISS'; fbCol = '#ff6a3d'; fbT = .6; } }
+        sweepK = -E + p * (2 * E + 1) - .5; tgt = sweepK;
         const to = Math.min(E, Math.floor(sweepK + .5)); let nb = 0, nd = 0;
         for (let k = lastK + 1; k <= to; k++) {
           const pv = val(r, k), nv = val(E, k); age[k + off] = 0; kd[k + off] = 0;
@@ -2680,25 +2684,35 @@ pc.addEventListener('click', e => {
       if (ph === 'sweep') { const lx = Math.round(W / 2 + (sweepK - camX) * CS); x.fillStyle = 'rgba(255,60,0,.22)'; x.fillRect(lx - 5, FY, 10, SL * CS); x.fillStyle = '#ff6a3d'; x.fillRect(lx - 1, FY, 2, SL * CS); x.fillRect(lx - 4, FY - 3, 8, 2); }
       pt.forEach(p => { x.globalAlpha = Math.min(1, p.l * 2.5); x.fillStyle = p.c; x.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); }); x.globalAlpha = 1;
       x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#050505'; x.fillRect(0, 0, W, 26);
-      x.font = "700 8px 'Space Mono', monospace"; x.textAlign = 'left'; x.fillStyle = '#f0ebe0'; x.fillText('ALIVE +' + ga, 8, 10);
-      x.textAlign = 'right'; x.fillStyle = '#ff4a1a'; x.fillText('DEAD +' + gd, W - 8, 10); x.textAlign = 'center'; x.fillStyle = '#777'; x.fillText('ROW ' + bot, W / 2, 10);
-      const tot = ga + gd, bw = W - 16, wa = Math.round(bw * (tot ? ga / tot : .5));
+      x.font = "700 8px 'Space Mono', monospace"; x.textAlign = 'left'; x.fillStyle = '#f0ebe0'; const sa = ga + (pk === 'Alive' ? bo : 0), sd = gd + (pk === 'Dead' ? bo : 0); x.fillText('ALIVE ' + sa, 8, 10);
+      x.textAlign = 'right'; x.fillStyle = '#ff4a1a'; x.fillText('DEAD ' + sd, W - 8, 10); x.textAlign = 'center'; x.fillStyle = '#777'; x.fillText('ROW ' + bot, W / 2, 10);
+      const tot = sa + sd, bw = W - 16, wa = Math.round(bw * (tot ? sa / tot : .5));
       x.fillStyle = '#d42a00'; x.fillRect(8, 14, bw, 8); x.fillStyle = '#f0ebe0'; x.fillRect(8, 14, wa, 8); x.strokeStyle = '#666'; x.lineWidth = 1; x.strokeRect(7.5, 13.5, bw + 1, 9);
-      if (ph === 'pick') { x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(0, H / 2 - 28, W, 58); big('WHO WINS?', '#f0ebe0', 17, H / 2 - 4); x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('TAP ◀ ALIVE   OR   DEAD ▶', W / 2, H / 2 + 18); }
+      if (ph === 'sweep' && pk) { const q = (tsms % BEAT) / BEAT, rr = 6 + 20 * (1 - q); x.fillStyle = 'rgba(0,0,0,.82)'; x.fillRect(2, H - 48, 132, 46); x.lineWidth = 1; x.strokeStyle = '#777'; x.beginPath(); x.arc(28, H - 25, 6, 0, 7); x.stroke(); x.strokeStyle = '#ff6a3d'; x.lineWidth = 2; x.beginPath(); x.arc(28, H - 25, rr, 0, 7); x.stroke(); x.lineWidth = 1; x.textAlign = 'left'; x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('TAP ON THE BEAT!', 52, H - 33); x.fillStyle = '#fff'; x.fillText('BOOST +' + bo, 52, H - 21); if (fbT > 0) { x.fillStyle = fbCol; x.fillText(fbTxt, 52, H - 9); } }
+      if (ph === 'pick') { x.fillStyle = 'rgba(0,0,0,.75)'; x.fillRect(0, H / 2 - 28, W, 58); big('PICK YOUR SIDE', '#f0ebe0', 17, H / 2 - 4); x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('THEN TAP ON THE BEAT TO BOOST IT', W / 2, H / 2 + 18); }
       if (ph === 'intro') { if (t < .9) big('READY?', '#f0ebe0', 20, H / 2 + 14); else big('FIGHT!', '#ff4a1a', 26, H / 2 + 14); }
       if (ph === 'end') {
         const cx = chaosOf(f); x.fillStyle = 'rgba(0,0,0,.72)'; x.fillRect(0, H / 2 - 22, W, 52);
-        big(f.winner === 'Draw' ? 'DRAW' : f.winner.toUpperCase() + ' WINS!', f.winner === 'Dead' ? '#ff4a1a' : '#f0ebe0', 18, H / 2 + 2);
-        x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText('CHAOS ' + cx + '% · ' + chaosLbl(cx), W / 2, H / 2 + 20);
+        const fv = fin(), my = pk ? (fv.w === pk ? 'YOU WIN!' : fv.w === 'Draw' ? 'DRAW' : 'YOU LOSE') : (f.winner === 'Draw' ? 'DRAW' : f.winner.toUpperCase() + ' WINS!'); big(my, pk ? (fv.w === pk ? '#6bff8a' : '#ff4a1a') : (f.winner === 'Dead' ? '#ff4a1a' : '#f0ebe0'), 18, H / 2 + 2);
+        x.font = "700 8px 'Space Mono', monospace"; x.fillStyle = '#e6c65c'; x.fillText(pk ? 'BOOST +' + bo + ' · BEST COMBO x' + bc + ' · OFFICIAL: ' + f.winner.toUpperCase() : 'CHAOS ' + cx + '% · ' + chaosLbl(cx), W / 2, H / 2 + 20);
       }
       if (flash > .02) { x.fillStyle = 'rgba(255,255,255,' + (flash * .6).toFixed(2) + ')'; x.fillRect(0, 0, W, H); }
     }
+    const fin = () => { const a = f.toAlive + (pk === 'Alive' ? bo : 0), d = f.toDead + (pk === 'Dead' ? bo : 0); return { a, d, w: a > d ? 'Alive' : d > a ? 'Dead' : 'Draw' }; };
+    function tap() {
+      if (ph !== 'sweep' || !pk) return; const n = Math.round(tsms / BEAT), d = Math.abs(tsms - n * BEAT) / BEAT;
+      if (n <= cl || d > .28) { cmb = 0; bo = Math.max(0, bo - 1); fbTxt = 'MISS -1'; fbCol = '#ff6a3d'; fbT = .6; sfx.tick(); return; }
+      cl = n; cmb++; bc = Math.max(bc, cmb); const g = d < .12 ? 3 + Math.min(cmb, 4) : 1 + (cmb > 2 ? 1 : 0); bo += g;
+      fbTxt = (d < .12 ? 'PERFECT +' : 'GOOD +') + g + ' x' + cmb; fbCol = d < .12 ? '#6bff8a' : '#e6c65c'; fbT = .6; spawn(Math.round(sweepK), pk === 'Dead' ? 1 : 0, 8); tone(d < .12 ? 1046 : 784, .08, 'square', .14);
+    }
+    const onKey = e => { if (!cv.isConnected) { document.removeEventListener('keydown', onKey); return; } if (e.code === 'Space') { e.preventDefault(); sfxInit(); if (ph === 'pick') return; tap(); } else if (ph === 'pick' && e.key === 'ArrowLeft') choose('Alive'); else if (ph === 'pick' && e.key === 'ArrowRight') choose('Dead'); };
+    document.addEventListener('keydown', onKey);
     function choose(side) { if (ph !== 'pick') return; sfxInit(); pk = side; ph = 'intro'; t = 0; }
     function result() {
-      if (!pk) return; if (f.winner === 'Draw') { rs.textContent = '🤝 Draw: your streak is safe.'; return; }
+      if (!pk) return; const fv = fin(); if (fv.w === 'Draw') { rs.textContent = '🤝 Draw: your streak is safe.'; return; }
       let st = { s: 0, b: 0 }; try { st = JSON.parse(localStorage.getItem('r30_war_streak') || '') || st; } catch (e) {}
-      const ok = pk === f.winner; st.s = ok ? (st.s || 0) + 1 : 0; st.b = Math.max(st.b || 0, st.s); try { localStorage.setItem('r30_war_streak', JSON.stringify(st)); } catch (e) {}
-      rs.className = 'wr-res ' + (ok ? 'ok' : 'ko'); rs.textContent = (ok ? '✔ YOU CALLED IT! ' : '✘ MISSED, it was ' + f.winner.toUpperCase() + '. ') + 'Streak ' + st.s + ' · Best ' + st.b;
+      const ok = fv.w === pk; st.s = ok ? (st.s || 0) + 1 : 0; st.b = Math.max(st.b || 0, st.s); try { localStorage.setItem('r30_war_streak', JSON.stringify(st)); } catch (e) {}
+      rs.className = 'wr-res ' + (ok ? 'ok' : 'ko'); rs.textContent = (ok ? (f.winner !== pk ? '🔥 YOU FLIPPED THE BATTLE! ' : '🏆 VICTORY! ') : '💀 DEFEAT. ') + 'Streak ' + st.s + ' · Best ' + st.b;
     }
     pa.onclick = () => choose('Alive'); pd.onclick = () => choose('Dead');
     function frame(now) {
@@ -2708,9 +2722,9 @@ pc.addEventListener('click', e => {
       const lbl = !snd ? '🔇 MUTED' : live() ? '🔊 SOUND ON' : '🔇 TAP FOR SOUND'; if (bs.textContent !== lbl) bs.textContent = lbl; pb.hidden = ph !== 'pick';
     }
     bs.onclick = () => { sfxInit(); if (!snd) snd = true; else if (live()) snd = false; try { localStorage.setItem('r30_war_snd', snd ? '1' : '0'); } catch (e) {} };
-    br.onclick = () => { sfxInit(); start(true); };
+    br.onclick = () => { sfxInit(); start(); };
     bk.onclick = () => { if (ph === 'pick') { ph = 'intro'; t = 0; } else if (ph === 'intro' || ph === 'sweep') finish(); else if (ph === 'end') { ph = 'evolve'; t = 0; } };
-    wrap.onclick = e => { sfxInit(); if (ph === 'pick') { const b = cv.getBoundingClientRect(); choose(e.clientX - b.left < b.width / 2 ? 'Alive' : 'Dead'); } };
+    wrap.onpointerdown = e => { sfxInit(); if (ph === 'pick') { const b = cv.getBoundingClientRect(); choose(e.clientX - b.left < b.width / 2 ? 'Alive' : 'Dead'); } else tap(); };
     start(); arenaRaf = requestAnimationFrame(frame);
   }
   function render() {
@@ -2718,7 +2732,7 @@ pc.addEventListener('click', e => {
     body.appendChild($('div', 'wr-kicker', '⚔ BATTLE #' + f.id));
     body.appendChild($('h2', 'wr-h', d.headline));
     body.appendChild($('div', 'wr-sub', `Round ${f.row} → ${f.row + 1} · Rule 30 plays the battle, an AI tells the story`));
-    const hw = $('div', 'wr-how'); hw.innerHTML = '<b>HOW TO PLAY</b><br>1. Pick the side you think will win.<br>2. A scanner crosses the row. <span class="hb">⬜ Cell born = +1 ALIVE</span> <span class="hd">🟥 Cell dies = +1 DEAD</span><br>3. The side with the most points wins. Beat the AI: build a streak!'; body.appendChild(hw);
+    const hw = $('div', 'wr-how'); hw.innerHTML = '<b>HOW TO PLAY</b><br>1. Back ALIVE or DEAD.<br>2. A scanner crosses the row: <span class="hb">⬜ cell born = +1 ALIVE</span> <span class="hd">🟥 cell dies = +1 DEAD</span><br>3. TAP (or SPACE) when the red ring hits the circle: each hit adds boost points to YOUR side. Combos pay more, bad taps cost you. You can flip the result: win the battle and build a streak!'; body.appendChild(hw);
     arena(body, f);
     body.appendChild($('div', 'wr-sec', 'Army size (cells on the row)'));
     const tot = f.alive + f.dead, bars = $('div', 'wr-bars');
